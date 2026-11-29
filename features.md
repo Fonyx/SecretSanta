@@ -5,6 +5,7 @@ features:
 - [done, needs Code.gs redeploy] optional Christmas Day card after the letter: a meal/treat + a movie, shown to the whole family
   on the waiting/reveal screens. Stored in sheet columns E (meal), F (movie).
 - can I attach a photo
+- [done, needs Code.gs redeploy] optional link box under each wish (sheet columns G link1, H link2; boxes stay hidden until the sheet supports them)
 - [done] attach a link: web addresses in wishes/picks become tappable links (shortened to the site name)
 - [done, needs Code.gs redeploy] wishes up to 200 characters (page stays at 80 until the sheet script reports 200)
 - [done] Nick removed, adults only: 6 people, draw redone (PASS)

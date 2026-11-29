@@ -274,6 +274,12 @@ button{font:inherit;color:inherit}
 .feast .pick .ic{flex:none;width:1.3em;text-align:center}
 .feast .pick bdi{flex:1}
 .feast .pick[dir=rtl] bdi{text-align:right}
+.field.link-field{margin-top:-18px}
+.field.link-field[hidden]{display:none}
+.field.link-field label{font-size:10.5px;color:#8a7a5a}
+.field.link-field textarea{font:500 16px/1.4 var(--f-ui);min-height:38px;padding:6px 0;color:var(--lapis);border-bottom-style:dashed;text-align:left}
+.field.link-field textarea::placeholder{font-weight:400}
+.wishes .wish-link{display:inline-block;margin-top:2px;font:600 15px/1.4 var(--f-ui)}
 .wishes a,.feast a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;unicode-bidi:isolate}
 .wishes a{color:var(--lapis)}
 .wishes a::after,.feast a::after{content:"\2009↗";font-weight:400;text-decoration:none;display:inline-block}
@@ -601,8 +607,10 @@ button{font:inherit;color:inherit}
       </svg>
       <h2 class="dear" id="dear" data-t="dear" tabindex="-1">Dear North Pole,</h2>
       <p class="lede" data-drift="letterLede" aria-live="off">Write two wishes for your Secret Santa — little things you would truly love.</p>
-      <div class="field"><label for="w1" data-t="wish1">Wish one</label><textarea rows="1" id="w1" name="wish1" maxlength="80" data-max="200" data-tp="ph1" placeholder="Something cosy…" autocomplete="off" lang="" required aria-describedby="w1err" enterkeyhint="next" data-next="#w2"></textarea><span class="count" aria-hidden="true">0/80</span><div class="err" id="w1err" data-t="needWish">One more wish, please</div></div>
-      <div class="field"><label for="w2" data-t="wish2">Wish two</label><textarea rows="1" id="w2" name="wish2" maxlength="80" data-max="200" data-tp="ph2" placeholder="Something fun…" autocomplete="off" lang="" required aria-describedby="w2err" enterkeyhint="send"></textarea><span class="count" aria-hidden="true">0/80</span><div class="err" id="w2err" data-t="needWish">One more wish, please</div></div>
+      <div class="field"><label for="w1" data-t="wish1">Wish one</label><textarea rows="1" id="w1" name="wish1" maxlength="80" data-max="200" data-tp="ph1" placeholder="Something cosy…" autocomplete="off" lang="" required aria-describedby="w1err" enterkeyhint="next" data-next="#w2" data-next-link="#link1"></textarea><span class="count" aria-hidden="true">0/80</span><div class="err" id="w1err" data-t="needWish">One more wish, please</div></div>
+      <div class="field link-field" hidden><label for="link1" data-t="linkLabel">Link (optional)</label><textarea rows="1" id="link1" name="link1" maxlength="500" data-tp="phLink" placeholder="Paste a link…" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="url" dir="ltr" lang="en" aria-describedby="link1err" enterkeyhint="next" data-next="#w2"></textarea><div class="err" id="link1err" data-t="badLink">That doesn’t look like a link</div></div>
+      <div class="field"><label for="w2" data-t="wish2">Wish two</label><textarea rows="1" id="w2" name="wish2" maxlength="80" data-max="200" data-tp="ph2" placeholder="Something fun…" autocomplete="off" lang="" required aria-describedby="w2err" enterkeyhint="send" data-next-link="#link2"></textarea><span class="count" aria-hidden="true">0/80</span><div class="err" id="w2err" data-t="needWish">One more wish, please</div></div>
+      <div class="field link-field" hidden><label for="link2" data-t="linkLabel">Link (optional)</label><textarea rows="1" id="link2" name="link2" maxlength="500" data-tp="phLink" placeholder="Paste a link…" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="url" dir="ltr" lang="en" aria-describedby="link2err" enterkeyhint="send" ></textarea><div class="err" id="link2err" data-t="badLink">That doesn’t look like a link</div></div>
       <div class="signoff"><span data-t="signoff">Love,</span> <bdi class="who" lang="en"></bdi></div>
       <button class="btn btn-primary block" id="sendBtn" type="submit">
         <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#7e1529" stroke="#fbe3a8" stroke-width="1"/><path d="M12 6l1.6 3.4 3.7-.9-.9 3.7L20 12l-3.6 1.8.9 3.7-3.7-.9L12 20l-1.6-3.4-3.7.9.9-3.7L4 12l3.6-1.8-.9-3.7 3.7.9z" fill="#eac67e" transform="translate(12 12) scale(.55) translate(-12 -12)"/></svg>
@@ -809,6 +817,9 @@ const TEXT = {
   saving:      { en:'Saving…', de:'Wird gespeichert…', fa:'در حال ذخیره…', fr:'Enregistrement…' },
   skip:        { en:'Skip', de:'Überspringen', fa:'رد شدن', fr:'Passer' },
   editExtras:  { en:'My meal & movie', de:'Mein Essen & Film', fa:'غذا و فیلم من', fr:'Mon plat et mon film' },
+  linkLabel:   { en:'Link (optional)', de:'Link (optional)', fa:'لینک (اختیاری)', fr:'Lien (facultatif)' },
+  phLink:      { en:'Paste a link…', de:'Link einfügen…', fa:'لینک را اینجا بگذار…', fr:'Colle un lien…' },
+  badLink:     { en:'That doesn’t look like a link', de:'Das sieht nicht wie ein Link aus', fa:'این شبیه لینک نیست', fr:'Ça ne ressemble pas à un lien' },
   sureQ:       { en:'Are you sure you’re {name}?', de:'Bist du sicher, dass du {name} bist?', fa:'مطمئنی که {name} هستی؟', fr:'Tu es sûr·e d’être {name}'+NB+'?' },
   sureNote:    { en:'Be honest — no peeking at someone else’s letter!', de:'Sei ehrlich – kein Spicken in fremden Briefen!',
                  fa:'راستش را بگو — سرک کشیدن در نامهٔ دیگران ممنوع!', fr:'Sois honnête — pas question de lire la lettre des autres'+NB+'!' },
@@ -1053,6 +1064,16 @@ function applyLang(){
    LETTERS BACKEND (Google Sheet via Apps Script, or demo localStorage)
    ========================================================================= */
 function clean(s){ return String(s ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 200); }
+// A web address, made tidy: adds https:// if missing. '' for blank, null if it isn't a usable http(s) link.
+function cleanLink(s){
+  s = String(s ?? '').trim(); if (!s) return '';
+  if (!/^https?:\/\//i.test(s)) s = 'https://' + s;
+  if (/\s/.test(s) || s.length > 500 || !/^https?:\/\/[^\/\s?#]+\.[^\/\s?#]+/i.test(s)) return null;
+  try { return ['http:', 'https:'].includes(new URL(s).protocol) ? s : null; } catch { return null; }
+}
+// Link boxes only appear once the sheet says it stores links (older scripts would silently drop them).
+let sheetLinks = DEMO;
+function applyLinkSupport(){ $$('.link-field').forEach(f => { f.hidden = !sheetLinks; }); }
 // Longest wish the sheet will store. Old sheet scripts don't say, and cut at 80, so 80 until told otherwise.
 let sheetMax = DEMO ? 200 : 80;
 function applyWishLimit(){
@@ -1063,7 +1084,7 @@ function normalize(list){
   (Array.isArray(list) ? list : []).forEach(l => {
     if (!l || !personOf(l.name)) return;
     const w1 = clean(l.wish1), w2 = clean(l.wish2);
-    if (w1 || w2) out[l.name] = { wish1: w1, wish2: w2, meal: clean(l.meal), movie: clean(l.movie) };
+    if (w1 || w2) out[l.name] = { wish1: w1, wish2: w2, meal: clean(l.meal), movie: clean(l.movie), link1: cleanLink(l.link1) || '', link2: cleanLink(l.link2) || '' };
   });
   return out;
 }
@@ -1078,11 +1099,13 @@ async function fetchLetters(){
   const j = await withTimeout(async signal => { const r = await fetch(url, { cache:'no-store', signal }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
   if (!j || !j.ok) throw new Error('Bad reply');
   sheetMax = Number(j.max) > 80 ? Number(j.max) : 80; applyWishLimit();
+  sheetLinks = j.links === true; applyLinkSupport();
   return normalize(j.letters);
 }
-// extras = { meal, movie } only when saving the Christmas Day card; without it the sheet keeps the saved picks.
-async function saveLetter(name, wish1, wish2, extras){
-  const body = extras ? { name, wish1, wish2, meal: extras.meal, movie: extras.movie } : { name, wish1, wish2 };
+// extras = { meal, movie } only when saving the Christmas Day card; links = { link1, link2 } only from the letter.
+// Whatever is left out, the sheet keeps as it was.
+async function saveLetter(name, wish1, wish2, extras, links){
+  const body = { name, wish1, wish2, ...(extras && { meal: extras.meal, movie: extras.movie }), ...(links && { link1: links.link1, link2: links.link2 }) };
   if (DEMO){ const all = demoAll(); all[name] = { ...all[name], ...body, updated: new Date().toISOString() }; delete all[name].name; store.set(K_DEMO, JSON.stringify(all)); await sleep(250); return; }
   const j = await withTimeout(async signal => {
     const r = await fetch(SHEET_URL, { method:'POST', body: JSON.stringify(body), headers:{ 'Content-Type':'text/plain;charset=utf-8' }, signal });
@@ -1091,6 +1114,7 @@ async function saveLetter(name, wish1, wish2, extras){
   if (!j || !j.ok) throw new Error((j && j.error) || 'Save failed');
   if (extras && !j.extras) throw new Error('Sheet script is out of date (no meal/movie support)');   // never claim a save the sheet ignored
   if (Math.max(wish1.length, wish2.length) > (Number(j.max) || 80)) throw new Error('Sheet cut the wish short');
+  if (links && (links.link1 || links.link2) && !j.links) throw new Error('Sheet script is out of date (no link support)');
 }
 async function loadLetters(silent){
   try { letters = await fetchLetters(); lettersLoaded = true; hideToast(); updateCounter(letterCount(), lettersLoaded); renderFeast(); return true; }
@@ -1252,14 +1276,17 @@ const w1 = $('#w1'), w2 = $('#w2');
 function prefillLetter(){
   const l = letters[me];
   w1.value = l ? l.wish1 : ''; w2.value = l ? l.wish2 : '';
-  [w1, w2].forEach(i => { i.closest('.field').classList.remove('invalid'); i.removeAttribute('aria-invalid'); i.removeAttribute('dir'); refreshField(i); });
+  link1.value = (l && l.link1) || ''; link2.value = (l && l.link2) || '';
+  [w1, w2].forEach(i => i.removeAttribute('dir'));
+  [w1, w2, link1, link2].forEach(i => { i.closest('.field').classList.remove('invalid'); i.removeAttribute('aria-invalid'); refreshField(i); });
   const letter = $('#letter'); letter.getAnimations().forEach(a => a.cancel()); letter.style.opacity = '';
 }
-function countChars(i){ i.nextElementSibling.textContent = `${i.value.length}/${i.maxLength > 0 ? i.maxLength : 80}`; }
+function countChars(i){ if (!i.nextElementSibling?.classList.contains('count')) return; i.nextElementSibling.textContent = `${i.value.length}/${i.maxLength > 0 ? i.maxLength : 80}`; }
 // Direction follows the first real letter typed (Farsi → rtl, Latin → ltr) and stays put until the
 // field is emptied, so switching language mid-wish doesn't flip it. Empty → inherit the page direction.
 const RTL_CH = /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFC]/, STRONG_CH = /[A-Za-z\u00C0-\u024F\u0370-\u03FF\u0400-\u04FF\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFC]/;
 function syncDir(i){
+  if (i.closest('.link-field')) return;          // links are always left-to-right
   if (!i.value.trim()){ i.removeAttribute('dir'); return; }
   if (i.hasAttribute('dir')) return;
   const ch = i.value.match(STRONG_CH);
@@ -1268,18 +1295,19 @@ function syncDir(i){
 // Grow the box to fit the whole wish (fallback where CSS field-sizing isn't supported).
 function fit(i){ i.style.height = 'auto'; i.style.height = (i.scrollHeight + (i.offsetHeight - i.clientHeight)) + 'px'; }
 function refreshField(i){ syncDir(i); countChars(i); fit(i); }
-const meal = $('#meal'), movie = $('#movie'), FIELDS = [w1, w2, meal, movie];
+const meal = $('#meal'), movie = $('#movie'), link1 = $('#link1'), link2 = $('#link2'), FIELDS = [w1, link1, w2, link2, meal, movie];
 FIELDS.forEach(i => {
   i.addEventListener('input', () => {
     if (/[\r\n]/.test(i.value)){ const p = i.selectionStart; i.value = i.value.replace(/\r?\n|\r/g, ' '); i.setSelectionRange(p, p); }  // pasted line breaks → spaces
     refreshField(i);
-    if (i.value.trim()){ i.closest('.field').classList.remove('invalid'); i.removeAttribute('aria-invalid'); }
+    if (i.value.trim() || i.closest('.link-field')){ i.closest('.field').classList.remove('invalid'); i.removeAttribute('aria-invalid'); }
   });
   // Enter never adds a line break: move to the next box, or submit from the last one
   i.addEventListener('keydown', e => {
     if (e.key !== 'Enter' || e.isComposing) return;
     e.preventDefault();
-    i.dataset.next ? $(i.dataset.next).focus() : i.form.requestSubmit();
+    const next = (sheetLinks && i.dataset.nextLink) || i.dataset.next;
+    next ? $(next).focus() : i.form.requestSubmit();
   });
 });
 addEventListener('resize', () => FIELDS.forEach(fit), {passive:true});
@@ -1289,12 +1317,14 @@ $('#letter').addEventListener('submit', async e => {
   if (sending) return;
   const v1 = clean(w1.value), v2 = clean(w2.value);
   let firstBad = null;
-  [[w1, v1], [w2, v2]].forEach(([i, v]) => { const bad = !v; i.closest('.field').classList.toggle('invalid', bad); bad ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'); if (bad && !firstBad) firstBad = i; });
+  const lk1 = sheetLinks ? cleanLink(link1.value) : '', lk2 = sheetLinks ? cleanLink(link2.value) : '';
+  [[w1, v1], [link1, lk1 !== null], [w2, v2], [link2, lk2 !== null]].forEach(([i, v]) => { const bad = !v; i.closest('.field').classList.toggle('invalid', bad); bad ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'); if (bad && !firstBad) firstBad = i; });
   if (firstBad){ firstBad.focus(); return; }
+  const links = sheetLinks ? { link1: lk1, link2: lk2 } : null;
   sending = true;
   const btn = $('#sendBtn'), label = $('#sendLabel');
   btn.disabled = true; label.textContent = t('sending', homeLang());
-  try { await saveLetter(me, v1, v2); }
+  try { await saveLetter(me, v1, v2, null, links); }
   catch (err) {
     sending = false; btn.disabled = false; label.textContent = t('send', homeLang());
     showToast(() => $('#letter').requestSubmit());
@@ -1302,7 +1332,7 @@ $('#letter').addEventListener('submit', async e => {
   }
   hideToast();
   const wasUnlocked = unlocked();
-  letters[me] = { ...letters[me], wish1: v1, wish2: v2 };   // keep any saved meal/movie
+  letters[me] = { ...letters[me], wish1: v1, wish2: v2, ...(links || {}) };   // keep any saved meal/movie
   await playEnvelope();
   sending = false; btn.disabled = false; label.textContent = t('send', homeLang());
   extrasThen = wasUnlocked ? 'route' : 'waiting';
@@ -1501,12 +1531,16 @@ function fillReveal(){
   rc.textContent = r;
   const l = letters[r];
   if (!l){ line(t('noLetter', L)); return; }
-  [['i.', l.wish1], ['ii.', l.wish2]].filter(([, w]) => w).forEach(([n, w]) => {
+  [['i.', l.wish1, l.link1], ['ii.', l.wish2, l.link2]].filter(([, w]) => w).forEach(([n, w, link]) => {
     const li = document.createElement('li'), b = document.createElement('b'), sp = document.createElement('span');
     b.textContent = n; b.setAttribute('aria-hidden', 'true'); b.dir = 'ltr'; linkify(sp, w); sp.lang = ''; sp.dir = 'auto';
     // lay the line out in the direction of what was written (Farsi wish → numeral on the right)
     const strong = w.match(/[A-Za-z\u00C0-\u024F\u0590-\u08FF\uFB1D-\uFEFC]/);
     li.dir = strong && /[\u0590-\u08FF\uFB1D-\uFEFC]/.test(strong[0]) ? 'rtl' : 'ltr';
+    if (link){
+      const a = document.createElement('a'); a.className = 'wish-link'; a.href = link; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.dir = 'ltr'; a.title = link; a.textContent = shortUrl(link);
+      sp.append(document.createElement('br'), a);
+    }
     li.append(b, sp); list.appendChild(li);
   });
 }

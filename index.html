@@ -274,6 +274,9 @@ button{font:inherit;color:inherit}
 .feast .pick .ic{flex:none;width:1.3em;text-align:center}
 .feast .pick bdi{flex:1}
 .feast .pick[dir=rtl] bdi{text-align:right}
+.wishes a,.feast a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;unicode-bidi:isolate}
+.wishes a{color:var(--lapis)}
+.wishes a::after,.feast a::after{content:"\2009↗";font-weight:400;text-decoration:none;display:inline-block}
 
 /* waiting */
 .counter span{display:inline-block}
@@ -541,10 +544,10 @@ button{font:inherit;color:inherit}
         <rect x="148" y="262" width="26" height="100" fill="#fff" opacity=".07"/>
         <rect x="40" y="262" width="240" height="100" fill="url(#gBandShade)" opacity=".5"/>
       </g>
-      <!-- seven letter-lamps -->
+      <!-- six letter-lamps -->
       <g id="lamps" fill="#3a4680" stroke="#eac67e" stroke-width=".6">
-        <circle class="lamp" cx="106" cy="331" r="3.8"/><circle class="lamp" cx="124" cy="331" r="3.8"/><circle class="lamp" cx="142" cy="331" r="3.8"/>
-        <circle class="lamp" cx="160" cy="331" r="3.8"/><circle class="lamp" cx="178" cy="331" r="3.8"/><circle class="lamp" cx="196" cy="331" r="3.8"/><circle class="lamp" cx="214" cy="331" r="3.8"/>
+        <circle class="lamp" cx="115" cy="331" r="3.8"/><circle class="lamp" cx="133" cy="331" r="3.8"/><circle class="lamp" cx="151" cy="331" r="3.8"/>
+        <circle class="lamp" cx="169" cy="331" r="3.8"/><circle class="lamp" cx="187" cy="331" r="3.8"/><circle class="lamp" cx="205" cy="331" r="3.8"/>
       </g>
       <!-- brass collar + foot rim -->
       <ellipse cx="160" cy="270" rx="77" ry="9" fill="url(#gBrass)"/>
@@ -564,7 +567,7 @@ button{font:inherit;color:inherit}
   <section class="panel p-welcome" aria-labelledby="hello" lang="en" dir="ltr">
     <div class="eyebrow">Secret Santa · Christmas 2026</div>
     <h1 class="headline" id="hello" data-drift="greeting" aria-live="off" tabindex="-1">Merry Christmas</h1>
-    <p class="lede">Seven names, one snow globe. Choose yours to begin.</p>
+    <p class="lede">Six names, one snow globe. Choose yours to begin.</p>
     <div class="names" id="names" role="group" aria-label="Who are you?"></div>
   </section>
 
@@ -584,8 +587,8 @@ button{font:inherit;color:inherit}
       </svg>
       <h2 class="dear" id="dear" data-t="dear" tabindex="-1">Dear North Pole,</h2>
       <p class="lede" data-drift="letterLede" aria-live="off">Write two wishes for your Secret Santa — little things you would truly love.</p>
-      <div class="field"><label for="w1" data-t="wish1">Wish one</label><textarea rows="1" id="w1" name="wish1" maxlength="80" data-tp="ph1" placeholder="Something cosy…" autocomplete="off" lang="" required aria-describedby="w1err" enterkeyhint="next" data-next="#w2"></textarea><span class="count" aria-hidden="true">0/80</span><div class="err" id="w1err" data-t="needWish">One more wish, please</div></div>
-      <div class="field"><label for="w2" data-t="wish2">Wish two</label><textarea rows="1" id="w2" name="wish2" maxlength="80" data-tp="ph2" placeholder="Something fun…" autocomplete="off" lang="" required aria-describedby="w2err" enterkeyhint="send"></textarea><span class="count" aria-hidden="true">0/80</span><div class="err" id="w2err" data-t="needWish">One more wish, please</div></div>
+      <div class="field"><label for="w1" data-t="wish1">Wish one</label><textarea rows="1" id="w1" name="wish1" maxlength="80" data-max="200" data-tp="ph1" placeholder="Something cosy…" autocomplete="off" lang="" required aria-describedby="w1err" enterkeyhint="next" data-next="#w2"></textarea><span class="count" aria-hidden="true">0/80</span><div class="err" id="w1err" data-t="needWish">One more wish, please</div></div>
+      <div class="field"><label for="w2" data-t="wish2">Wish two</label><textarea rows="1" id="w2" name="wish2" maxlength="80" data-max="200" data-tp="ph2" placeholder="Something fun…" autocomplete="off" lang="" required aria-describedby="w2err" enterkeyhint="send"></textarea><span class="count" aria-hidden="true">0/80</span><div class="err" id="w2err" data-t="needWish">One more wish, please</div></div>
       <div class="signoff"><span data-t="signoff">Love,</span> <bdi class="who" lang="en"></bdi></div>
       <button class="btn btn-primary block" id="sendBtn" type="submit">
         <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#7e1529" stroke="#fbe3a8" stroke-width="1"/><path d="M12 6l1.6 3.4 3.7-.9-.9 3.7L20 12l-3.6 1.8.9 3.7-3.7-.9L12 20l-1.6-3.4-3.7.9.9-3.7L4 12l3.6-1.8-.9-3.7 3.7.9z" fill="#eac67e" transform="translate(12 12) scale(.55) translate(-12 -12)"/></svg>
@@ -720,12 +723,11 @@ const PEOPLE = [
   { name: 'Ian',      langs: ['en', 'fr'] },
   { name: 'Neda',     langs: ['fa', 'de', 'en'] },
   { name: 'Khesha',   langs: ['fa', 'de', 'en'] },
-  { name: 'Nick',     langs: ['fa', 'de', 'en'] },
 ];
 /*PEOPLE:END*/
 
 /* The draw. Written by draw.mjs — obfuscated on purpose. Do not edit by hand. */
-/*DRAW:BEGIN*/const DRAW = "GDaq5ARQkAwYv1w4TcxVExaS0fQrl/i9KE2Iqm0z+GN03i8ad+4benX589gJ2ZnaQFvPjCZqskdw2i9QLO55MVz3v50JrdrzQVXCi2gx4y40nRVZI+5vMVjztpxG8pCfBBTkgWAxsjY69j1Wb+B3WH73opxKtcKfYlPEjSZ8skJx3Dcad+4bdnLz84k=";/*DRAW:END*/
+/*DRAW:BEGIN*/const DRAW = "GCQu/mtkvJlqeJri+VRb+RpEZruidYpHtl8MsAIH1PYGGenAw3YRnHQtRJeAO+sg3klLlklentICHemKmHZ321AhCNKAT6gJ00BP3EdG9fgEWqDAtzU8kXchDpmOV8Qi0kUMxEkt3fdIVLipkTEokXtmXJnsHOkv2UhPjUkZ";/*DRAW:END*/
 
 /* =========================================================================
    WORDS  (machine translations — Naghmeh is reviewing the Farsi)
@@ -1022,7 +1024,12 @@ function applyLang(){
 /* =========================================================================
    LETTERS BACKEND (Google Sheet via Apps Script, or demo localStorage)
    ========================================================================= */
-function clean(s){ return String(s ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80); }
+function clean(s){ return String(s ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 200); }
+// Longest wish the sheet will store. Old sheet scripts don't say, and cut at 80, so 80 until told otherwise.
+let sheetMax = DEMO ? 200 : 80;
+function applyWishLimit(){
+  $$('textarea[data-max]').forEach(i => { i.maxLength = Math.min(Number(i.dataset.max), sheetMax); countChars(i); });
+}
 function normalize(list){
   const out = {};
   (Array.isArray(list) ? list : []).forEach(l => {
@@ -1042,6 +1049,7 @@ async function fetchLetters(){
   const url = SHEET_URL + (SHEET_URL.includes('?') ? '&' : '?') + 't=' + Date.now();
   const j = await withTimeout(async signal => { const r = await fetch(url, { cache:'no-store', signal }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
   if (!j || !j.ok) throw new Error('Bad reply');
+  sheetMax = Number(j.max) > 80 ? Number(j.max) : 80; applyWishLimit();
   return normalize(j.letters);
 }
 // extras = { meal, movie } only when saving the Christmas Day card; without it the sheet keeps the saved picks.
@@ -1054,6 +1062,7 @@ async function saveLetter(name, wish1, wish2, extras){
   });
   if (!j || !j.ok) throw new Error((j && j.error) || 'Save failed');
   if (extras && !j.extras) throw new Error('Sheet script is out of date (no meal/movie support)');   // never claim a save the sheet ignored
+  if (Math.max(wish1.length, wish2.length) > (Number(j.max) || 80)) throw new Error('Sheet cut the wish short');
 }
 async function loadLetters(silent){
   try { letters = await fetchLetters(); lettersLoaded = true; hideToast(); updateCounter(letterCount(), lettersLoaded); renderFeast(); return true; }
@@ -1195,7 +1204,7 @@ function prefillLetter(){
   [w1, w2].forEach(i => { i.closest('.field').classList.remove('invalid'); i.removeAttribute('aria-invalid'); i.removeAttribute('dir'); refreshField(i); });
   const letter = $('#letter'); letter.getAnimations().forEach(a => a.cancel()); letter.style.opacity = '';
 }
-function countChars(i){ i.nextElementSibling.textContent = `${i.value.length}/80`; }
+function countChars(i){ i.nextElementSibling.textContent = `${i.value.length}/${i.maxLength > 0 ? i.maxLength : 80}`; }
 // Direction follows the first real letter typed (Farsi → rtl, Latin → ltr) and stays put until the
 // field is emptied, so switching language mid-wish doesn't flip it. Empty → inherit the page direction.
 const RTL_CH = /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFC]/, STRONG_CH = /[A-Za-z\u00C0-\u024F\u0370-\u03FF\u0400-\u04FF\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFC]/;
@@ -1299,7 +1308,7 @@ function renderFeast(){
         const row = document.createElement('div'); row.className = 'pick'; row.dir = textDir(v);
         const i = document.createElement('span'); i.className = 'ic'; i.textContent = ic; i.setAttribute('aria-hidden', 'true');
         const sr = document.createElement('span'); sr.className = 'sr'; sr.lang = L; sr.textContent = t(key, L) + ': ';
-        const b = document.createElement('bdi'); b.textContent = v;
+        const b = document.createElement('bdi'); linkify(b, v);
         row.append(i, sr, b); li.appendChild(row);
       });
       ul.appendChild(li);
@@ -1409,6 +1418,29 @@ addEventListener('devicemotion', e => {
 });
 
 /* ---------- reveal ---------- */
+/* web addresses in a wish or pick become tappable links (http/https only, opened in a new tab) */
+const URL_RE = /\b(?:https?:\/\/|www\.)[^\s<>"]+/gi;
+function shortUrl(href){
+  try { const u = new URL(href); const rest = (u.pathname + u.search).replace(/\/$/, ''); return u.hostname.replace(/^www\./, '') + (rest ? '/…' : ''); }
+  catch { return href; }
+}
+function linkify(el, text){
+  el.textContent = '';
+  let last = 0;
+  for (const m of text.matchAll(URL_RE)){
+    const raw = m[0].replace(/[.,;:!?)\]}'"»،؛]+$/, '');      // leave trailing punctuation as text
+    const href = /^www\./i.test(raw) ? 'https://' + raw : raw;
+    let safe = false; try { safe = ['http:', 'https:'].includes(new URL(href).protocol); } catch {}
+    if (m.index > last) el.append(text.slice(last, m.index));
+    if (safe){
+      const a = document.createElement('a');
+      a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.dir = 'ltr'; a.title = raw; a.textContent = shortUrl(href);
+      el.append(a);
+    } else el.append(raw);
+    last = m.index + raw.length;
+  }
+  if (last < text.length) el.append(text.slice(last));
+}
 function fillReveal(){
   const L = homeLang(), r = recipientOf(me);
   const rc = $('#rcpt'), list = $('#wishes');
@@ -1420,7 +1452,7 @@ function fillReveal(){
   if (!l){ line(t('noLetter', L)); return; }
   [['i.', l.wish1], ['ii.', l.wish2]].filter(([, w]) => w).forEach(([n, w]) => {
     const li = document.createElement('li'), b = document.createElement('b'), sp = document.createElement('span');
-    b.textContent = n; b.setAttribute('aria-hidden', 'true'); b.dir = 'ltr'; sp.textContent = w; sp.lang = ''; sp.dir = 'auto';
+    b.textContent = n; b.setAttribute('aria-hidden', 'true'); b.dir = 'ltr'; linkify(sp, w); sp.lang = ''; sp.dir = 'auto';
     // lay the line out in the direction of what was written (Farsi wish → numeral on the right)
     const strong = w.match(/[A-Za-z\u00C0-\u024F\u0590-\u08FF\uFB1D-\uFEFC]/);
     li.dir = strong && /[\u0590-\u08FF\uFB1D-\uFEFC]/.test(strong[0]) ? 'rtl' : 'ltr';

@@ -12,7 +12,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const PEOPLE = ['Nicholas', 'Naghmeh', 'Jeni', 'Ian', 'Neda', 'Khesha', 'Nick'];
+export const PEOPLE = ['Nicholas', 'Naghmeh', 'Jeni', 'Ian', 'Neda', 'Khesha'];
 export const PARTNERS = [['Nicholas', 'Naghmeh'], ['Jeni', 'Ian'], ['Neda', 'Khesha']];
 export const BEGIN = '/*DRAW:BEGIN*/', END = '/*DRAW:END*/';
 

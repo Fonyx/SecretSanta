@@ -7,24 +7,24 @@
  * Sheet tab "Wishes", columns: name | wish1 | wish2 | updated | meal | movie   (created automatically).
  * meal/movie were added later, AFTER `updated`, so columns A–D never move.
  *
- *   GET  <url>            → { ok:true, letters:[{name, wish1, wish2, meal, movie}] }
+ *   GET  <url>            → { ok:true, max:200, letters:[{name, wish1, wish2, meal, movie}] }
  *   GET  <url>?callback=f → same, as JSONP:  f({...});
  *   POST <url>  body = JSON text {name, wish1, wish2[, meal, movie]}  (Content-Type: text/plain)
- *                         → { ok:true, extras:true }  (insert or update by name)
+ *                         → { ok:true, extras:true, max:200 }  (insert or update by name)
  *                         meal/movie are optional and only written when present in the body,
  *                         so a page that doesn't send them can never blank them.
  *
  * Wishes are not secret. The draw is NOT stored here — it lives (obfuscated) in index.html.
  */
 
-var PEOPLE = ['Nicholas', 'Naghmeh', 'Jeni', 'Ian', 'Neda', 'Khesha', 'Nick'];
+var PEOPLE = ['Nicholas', 'Naghmeh', 'Jeni', 'Ian', 'Neda', 'Khesha'];
 var SHEET_NAME = 'Wishes';
-var MAX_LEN = 80;
+var MAX_LEN = 200;   // the page reads this from GET (`max`) and never allows longer wishes than the sheet stores
 
 function doGet(e) {
   var out;
   try {
-    out = { ok: true, letters: readLetters_() };
+    out = { ok: true, max: MAX_LEN, letters: readLetters_() };
   } catch (err) {
     out = { ok: false, error: 'read failed' };
   }
@@ -72,7 +72,7 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
-  return respond_({ ok: true, extras: true });
+  return respond_({ ok: true, extras: true, max: MAX_LEN });
 }
 
 /* ---------- helpers ---------- */

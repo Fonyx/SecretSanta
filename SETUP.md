@@ -88,8 +88,8 @@ Send that one link to the family group. Everyone:
 
 1. taps their name;
 2. writes two wishes and seals the letter (they can edit it any time with **Edit my letter**);
-3. watches the frosted globe count the letters ("X of 7"). It checks for new letters every 20 seconds;
-4. once all 7 letters are in, or the deadline passes, shakes the globe to see who they're buying for.
+3. watches the frosted globe count the letters ("X of 6"). It checks for new letters every 20 seconds;
+4. once all 6 letters are in, or the deadline passes, shakes the globe to see who they're buying for.
 
 The phone remembers who they are. **Not you?** at the bottom switches to someone else, which is handy if two people share a device.
 
@@ -122,7 +122,7 @@ node draw.mjs            # makes a new random draw and writes it into index.html
 node draw.mjs --check    # double-checks the draw in index.html                   → PASS
 ```
 
-- The draw follows these rules: everyone gives one gift and gets one, nobody gets themselves, and nobody gets their partner (Nicholas ↔ Naghmeh, Jeni ↔ Ian, Neda ↔ Khesha). Nick can get anyone except himself.
+- The draw follows these rules: everyone gives one gift and gets one, nobody gets themselves, and nobody gets their partner (Nicholas ↔ Naghmeh, Jeni ↔ Ian, Neda ↔ Khesha).
 - The script only prints **PASS** or **FAIL**. It never shows the pairings.
 - If you change the people, update the names in **three** places: `PEOPLE` in `index.html`, `PEOPLE` in `Code.gs` (then redeploy, see the note in step 3), and `PEOPLE`/`PARTNERS` at the top of `draw.mjs`. Then run the draw again.
 - If someone has already revealed and you redo the draw, they can tap **Shake again** to see their new person.

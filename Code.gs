@@ -19,8 +19,8 @@
 
 var PEOPLE = ['Nicholas', 'Naghmeh', 'Jeni', 'Ian', 'Neda', 'Khesha'];
 var SHEET_NAME = 'Wishes';
-var MAX_LEN = 200;
-var LINK_MAX = 500;  // links only: http(s) web addresses, anything else is stored as blank   // the page reads this from GET (`max`) and never allows longer wishes than the sheet stores
+var MAX_LEN = 200;   // the page reads this from GET (`max`) and never allows longer wishes than the sheet stores
+var LINK_MAX = 500;  // links only: http(s) web addresses, anything else is stored as blank
 
 function doGet(e) {
   var out;

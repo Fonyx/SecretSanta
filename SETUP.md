@@ -19,7 +19,7 @@ The draw is already in `index.html` and has been checked. **Don't open `index.ht
 
 1. Go to <https://sheets.new>. This opens a new, blank spreadsheet.
 2. Name it something like **Secret Santa 2026**.
-3. You don't need to add anything. The script creates a tab called **Wishes** with the columns `name | wish1 | wish2 | updated | meal | movie | link1 | link2` the first time it runs. (`meal`, `movie`, `link1` and `link2` were added later and always come after `updated`. Never reorder columns A–D.)
+3. You don't need to add anything. The script creates a tab called **Wishes** with the columns `name | wish1 | wish2 | updated | meal | movie | link1 | link2 | photo1 | photo2` the first time it runs. (`meal`, `movie`, `link1`, `link2`, `photo1` and `photo2` were added later and always come after `updated`. Never reorder columns A–D.)
 
 ## 2. Add the script
 

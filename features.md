@@ -4,7 +4,7 @@ features:
 - [done] text direction: set by the first letter typed (Farsi → right-to-left, English → left-to-right), only re-decided once the box is emptied
 - [done, needs Code.gs redeploy] optional Christmas Day card after the letter: a meal/treat + a movie, shown to the whole family
   on the waiting/reveal screens. Stored in sheet columns E (meal), F (movie).
-- can I attach a photo
+- [done, needs Code.gs redeploy] attach a photo: one per wish, shrunk on the phone to a small JPEG stored in sheet columns I (photo1), J (photo2); buttons hidden until the sheet supports photos
 - [done, needs Code.gs redeploy] optional link box under each wish (sheet columns G link1, H link2; boxes stay hidden until the sheet supports them)
 - [done] attach a link: web addresses in wishes/picks become tappable links (shortened to the site name)
 - [done, needs Code.gs redeploy] wishes up to 200 characters (page stays at 80 until the sheet script reports 200)

@@ -279,6 +279,17 @@ button{font:inherit;color:inherit}
 .letter-budget span:lang(fa){letter-spacing:0;font-size:12.5px}
 .letter-budget bdi{font:inherit}
 .field.link-field{margin-top:-18px}
+.photo-field{margin:-14px 0 26px}
+.photo-field[hidden],.photo-add[hidden],.photo-preview[hidden]{display:none}
+.photo-add{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px dashed #b9a57a;background:rgba(255,255,255,.4);color:var(--lapis);font:600 14px/1 var(--f-ui);cursor:pointer}
+.photo-add[aria-busy="true"]{opacity:.6;cursor:progress}
+.photo-preview{position:relative;display:inline-block;max-width:100%}
+.photo-preview img{display:block;max-width:100%;max-height:180px;border-radius:10px;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.photo-remove{position:absolute;top:-10px;inset-inline-end:-10px;width:34px;height:34px;border-radius:50%;border:2px solid var(--paper);background:var(--pom);color:#fff;font:600 20px/1 var(--f-ui);cursor:pointer;display:grid;place-items:center;padding:0}
+.photo-err{display:none;margin-top:6px;font:500 13px/1.3 var(--f-ui);color:var(--pom)}
+.photo-field.invalid .photo-err{display:block}
+.wishes .wish-photo{display:block;margin-top:10px;max-width:100%;max-height:260px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.wishes .wish-photo[hidden]{display:none}
 .field.link-field[hidden]{display:none}
 .field.link-field label{font-size:10.5px;color:#8a7a5a}
 .field.link-field textarea{font:500 16px/1.4 var(--f-ui);min-height:38px;padding:6px 0;color:var(--lapis);border-bottom-style:dashed;text-align:left}
@@ -614,8 +625,10 @@ button{font:inherit;color:inherit}
       <div class="letter-budget"><span data-t="budget">Budget</span><bdi class="budget-amt" lang="en" dir="ltr"></bdi></div>
       <div class="field"><label for="w1" data-t="wish1">Wish one</label><textarea rows="1" id="w1" name="wish1" maxlength="80" data-max="200" data-tp="ph1" placeholder="Something cosy…" autocomplete="off" lang="" required aria-describedby="w1err" enterkeyhint="next" data-next="#w2" data-next-link="#link1"></textarea><span class="count" aria-hidden="true">0/80</span><div class="err" id="w1err" data-t="needWish">One more wish, please</div></div>
       <div class="field link-field" hidden><label for="link1" data-t="linkLabel">Link (optional)</label><textarea rows="1" id="link1" name="link1" maxlength="500" data-tp="phLink" placeholder="Paste a link…" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="url" dir="ltr" lang="en" aria-describedby="link1err" enterkeyhint="next" data-next="#w2"></textarea><div class="err" id="link1err" data-t="badLink">That doesn’t look like a link</div></div>
+      <div class="photo-field" data-slot="1" hidden><input type="file" accept="image/*" class="sr" id="photo1" tabindex="-1" aria-hidden="true"><button type="button" class="photo-add"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span data-t="addPhoto">Add a photo</span></button><div class="photo-preview" hidden><img alt=""><button type="button" class="photo-remove"><span aria-hidden="true">×</span><span class="sr" data-t="removePhoto">Remove photo</span></button></div><div class="photo-err" role="alert" data-t="photoErr">That photo couldn’t be used — try another</div></div>
       <div class="field"><label for="w2" data-t="wish2">Wish two</label><textarea rows="1" id="w2" name="wish2" maxlength="80" data-max="200" data-tp="ph2" placeholder="Something fun…" autocomplete="off" lang="" required aria-describedby="w2err" enterkeyhint="send" data-next-link="#link2"></textarea><span class="count" aria-hidden="true">0/80</span><div class="err" id="w2err" data-t="needWish">One more wish, please</div></div>
       <div class="field link-field" hidden><label for="link2" data-t="linkLabel">Link (optional)</label><textarea rows="1" id="link2" name="link2" maxlength="500" data-tp="phLink" placeholder="Paste a link…" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="url" dir="ltr" lang="en" aria-describedby="link2err" enterkeyhint="send" ></textarea><div class="err" id="link2err" data-t="badLink">That doesn’t look like a link</div></div>
+      <div class="photo-field" data-slot="2" hidden><input type="file" accept="image/*" class="sr" id="photo2" tabindex="-1" aria-hidden="true"><button type="button" class="photo-add"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span data-t="addPhoto">Add a photo</span></button><div class="photo-preview" hidden><img alt=""><button type="button" class="photo-remove"><span aria-hidden="true">×</span><span class="sr" data-t="removePhoto">Remove photo</span></button></div><div class="photo-err" role="alert" data-t="photoErr">That photo couldn’t be used — try another</div></div>
       <div class="signoff"><span data-t="signoff">Love,</span> <bdi class="who" lang="en"></bdi></div>
       <button class="btn btn-primary block" id="sendBtn" type="submit">
         <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#7e1529" stroke="#fbe3a8" stroke-width="1"/><path d="M12 6l1.6 3.4 3.7-.9-.9 3.7L20 12l-3.6 1.8.9 3.7-3.7-.9L12 20l-1.6-3.4-3.7.9.9-3.7L4 12l3.6-1.8-.9-3.7 3.7.9z" fill="#eac67e" transform="translate(12 12) scale(.55) translate(-12 -12)"/></svg>
@@ -764,7 +777,7 @@ const PEOPLE = [
 /*PEOPLE:END*/
 
 /* The draw. Written by draw.mjs — obfuscated on purpose. Do not edit by hand. */
-/*DRAW:BEGIN*/const DRAW = "GCQu/mtkvJlqeJri+VRb+RpEZruidYpHtl8MsAIH1PYGGenAw3YRnHQtRJeAO+sg3klLlklentICHemKmHZ321AhCNKAT6gJ00BP3EdG9fgEWqDAtzU8kXchDpmOV8Qi0kUMxEkt3fdIVLipkTEokXtmXJnsHOkv2UhPjUkZ";/*DRAW:END*/
+/*DRAW:BEGIN*/const DRAW = "GJLtGDJJuZjzBFLnz0/KpCzdmfOS3KzvROnPVlsq0fefZSHF9W2AwUK0u9+wks2ILP+IcBBzm9GSanDL7QWvykX/o9HZtMmcLPPPNBAA2PbRPnCpqiurhgD/15b2vY7VZtyEe1om1fmAJn7FhCev10S8u8mwks2ILP+IcBA0";/*DRAW:END*/
 
 /* =========================================================================
    WORDS  (machine translations — Naghmeh is reviewing the Farsi)
@@ -823,6 +836,9 @@ const TEXT = {
   saving:      { en:'Saving…', de:'Wird gespeichert…', fa:'در حال ذخیره…', fr:'Enregistrement…' },
   skip:        { en:'Skip', de:'Überspringen', fa:'رد شدن', fr:'Passer' },
   editExtras:  { en:'My meal & movie', de:'Mein Essen & Film', fa:'غذا و فیلم من', fr:'Mon plat et mon film' },
+  addPhoto:    { en:'Add a photo', de:'Foto hinzufügen', fa:'افزودن عکس', fr:'Ajouter une photo' },
+  removePhoto: { en:'Remove photo', de:'Foto entfernen', fa:'حذف عکس', fr:'Retirer la photo' },
+  photoErr:    { en:'That photo couldn’t be used — try another', de:'Dieses Foto ging nicht – versuch ein anderes', fa:'این عکس قابل استفاده نیست — یکی دیگر امتحان کن', fr:'Cette photo ne marche pas — essaie une autre' },
   linkLabel:   { en:'Link (optional)', de:'Link (optional)', fa:'لینک (اختیاری)', fr:'Lien (facultatif)' },
   phLink:      { en:'Paste a link…', de:'Link einfügen…', fa:'لینک را اینجا بگذار…', fr:'Colle un lien…' },
   badLink:     { en:'That doesn’t look like a link', de:'Das sieht nicht wie ein Link aus', fa:'این شبیه لینک نیست', fr:'Ça ne ressemble pas à un lien' },
@@ -1079,6 +1095,44 @@ function cleanLink(s){
   if (/\s/.test(s) || s.length > 500 || !/^https?:\/\/[^\/\s?#]+\.[^\/\s?#]+/i.test(s)) return null;
   try { return ['http:', 'https:'].includes(new URL(s).protocol) ? s : null; } catch { return null; }
 }
+// Photo buttons only appear once the sheet says it stores photos.
+let sheetPhotos = DEMO;
+function applyPhotoSupport(){ $$('.photo-field').forEach(f => { f.hidden = !sheetPhotos; }); }
+const PHOTO_MAX = 45000;   // characters of data URL; the sheet allows 49,000, a cell 50,000
+// Shrink a picked photo to a small JPEG data URL that fits in one sheet cell.
+async function shrinkPhoto(file){
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = url; });
+    const w0 = img.naturalWidth, h0 = img.naturalHeight;
+    if (!w0 || !h0) throw new Error('not an image');
+    for (const edge of [720, 600, 480, 380, 300, 220]){
+      const k = Math.min(1, edge / Math.max(w0, h0));
+      const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w0 * k)); c.height = Math.max(1, Math.round(h0 * k));
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+      for (const q of [0.75, 0.62, 0.5, 0.4]){
+        const d = c.toDataURL('image/jpeg', q);
+        if (d.startsWith('data:image/jpeg;base64,') && d.length <= PHOTO_MAX) return d;
+      }
+    }
+    throw new Error('too big');
+  } finally { URL.revokeObjectURL(url); }
+}
+// Photos are fetched separately (and remembered) — never part of the 20-second refresh.
+const photoCache = {};
+async function fetchPhotos(name){
+  if (photoCache[name]) return photoCache[name];
+  let p;
+  if (DEMO){ const r = demoAll()[name] || {}; p = { photo1: r.photo1 || '', photo2: r.photo2 || '' }; }
+  else {
+    const url = SHEET_URL + (SHEET_URL.includes('?') ? '&' : '?') + 'photos=' + encodeURIComponent(name) + '&t=' + Date.now();
+    const j = await withTimeout(async signal => { const r = await fetch(url, { cache:'no-store', signal }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }, 30000);
+    if (!j || !j.ok) throw new Error('Bad reply');
+    p = { photo1: j.photo1 || '', photo2: j.photo2 || '' };
+  }
+  const ok = d => typeof d === 'string' && d.startsWith('data:image/jpeg;base64,') ? d : '';
+  return (photoCache[name] = { photo1: ok(p.photo1), photo2: ok(p.photo2) });
+}
 // Link boxes only appear once the sheet says it stores links (older scripts would silently drop them).
 let sheetLinks = DEMO;
 function applyLinkSupport(){ $$('.link-field').forEach(f => { f.hidden = !sheetLinks; }); }
@@ -1092,7 +1146,7 @@ function normalize(list){
   (Array.isArray(list) ? list : []).forEach(l => {
     if (!l || !personOf(l.name)) return;
     const w1 = clean(l.wish1), w2 = clean(l.wish2);
-    if (w1 || w2) out[l.name] = { wish1: w1, wish2: w2, meal: clean(l.meal), movie: clean(l.movie), link1: cleanLink(l.link1) || '', link2: cleanLink(l.link2) || '' };
+    if (w1 || w2) out[l.name] = { wish1: w1, wish2: w2, meal: clean(l.meal), movie: clean(l.movie), link1: cleanLink(l.link1) || '', link2: cleanLink(l.link2) || '', photo1: !!l.photo1, photo2: !!l.photo2 };
   });
   return out;
 }
@@ -1102,27 +1156,30 @@ async function withTimeout(promiseFn, ms = 15000){
   try { return await promiseFn(ctl.signal); } finally { clearTimeout(tm); }
 }
 async function fetchLetters(){
-  if (DEMO){ applyWishLimit(); applyLinkSupport(); const all = demoAll(); return normalize(Object.keys(all).map(name => ({ name, ...all[name] }))); }
+  if (DEMO){ applyWishLimit(); applyLinkSupport(); applyPhotoSupport(); const all = demoAll(); return normalize(Object.keys(all).map(name => ({ name, ...all[name] }))); }
   const url = SHEET_URL + (SHEET_URL.includes('?') ? '&' : '?') + 't=' + Date.now();
   const j = await withTimeout(async signal => { const r = await fetch(url, { cache:'no-store', signal }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
   if (!j || !j.ok) throw new Error('Bad reply');
   sheetMax = Number(j.max) > 80 ? Number(j.max) : 80; applyWishLimit();
   sheetLinks = j.links === true; applyLinkSupport();
+  sheetPhotos = j.photos === true; applyPhotoSupport();
   return normalize(j.letters);
 }
 // extras = { meal, movie } only when saving the Christmas Day card; links = { link1, link2 } only from the letter.
 // Whatever is left out, the sheet keeps as it was.
-async function saveLetter(name, wish1, wish2, extras, links){
-  const body = { name, wish1, wish2, ...(extras && { meal: extras.meal, movie: extras.movie }), ...(links && { link1: links.link1, link2: links.link2 }) };
+// photos = { photo1?, photo2? } — only the slots that changed ('' removes)
+async function saveLetter(name, wish1, wish2, extras, links, photos){
+  const body = { name, wish1, wish2, ...(extras && { meal: extras.meal, movie: extras.movie }), ...(links && { link1: links.link1, link2: links.link2 }), ...(photos || {}) };
   if (DEMO){ const all = demoAll(); all[name] = { ...all[name], ...body, updated: new Date().toISOString() }; delete all[name].name; store.set(K_DEMO, JSON.stringify(all)); await sleep(250); return; }
   const j = await withTimeout(async signal => {
     const r = await fetch(SHEET_URL, { method:'POST', body: JSON.stringify(body), headers:{ 'Content-Type':'text/plain;charset=utf-8' }, signal });
     if (!r.ok) throw new Error('HTTP ' + r.status); return r.json();
-  });
+  }, photos && Object.keys(photos).length ? 45000 : 15000);
   if (!j || !j.ok) throw new Error((j && j.error) || 'Save failed');
   if (extras && !j.extras) throw new Error('Sheet script is out of date (no meal/movie support)');   // never claim a save the sheet ignored
   if (Math.max(wish1.length, wish2.length) > (Number(j.max) || 80)) throw new Error('Sheet cut the wish short');
   if (links && (links.link1 || links.link2) && !j.links) throw new Error('Sheet script is out of date (no link support)');
+  if (photos && Object.keys(photos).length && !j.photos) throw new Error('Sheet script is out of date (no photo support)');
 }
 async function loadLetters(silent){
   try { letters = await fetchLetters(); lettersLoaded = true; hideToast(); updateCounter(letterCount(), lettersLoaded); renderFeast(); return true; }
@@ -1286,6 +1343,7 @@ function prefillLetter(){
   w1.value = l ? l.wish1 : ''; w2.value = l ? l.wish2 : '';
   link1.value = (l && l.link1) || ''; link2.value = (l && l.link2) || '';
   [w1, w2].forEach(i => i.removeAttribute('dir'));
+  resetPhotos(l);
   [w1, w2, link1, link2].forEach(i => { i.closest('.field').classList.remove('invalid'); i.removeAttribute('aria-invalid'); refreshField(i); });
   const letter = $('#letter'); letter.getAnimations().forEach(a => a.cancel()); letter.style.opacity = '';
 }
@@ -1319,6 +1377,37 @@ FIELDS.forEach(i => {
   });
 });
 addEventListener('resize', () => FIELDS.forEach(fit), {passive:true});
+
+/* ---------- photo per wish (optional) ---------- */
+const photoSlots = { 1: { data: '', changed: false }, 2: { data: '', changed: false } };
+let photoBusy = 0;
+const photoField = n => $(`.photo-field[data-slot="${n}"]`);
+function showPhotoSlot(n){
+  const f = photoField(n), d = photoSlots[n].data;
+  f.querySelector('.photo-add').hidden = !!d;
+  f.querySelector('.photo-preview').hidden = !d;
+  const img = f.querySelector('.photo-preview img'); if (d) img.src = d; else img.removeAttribute('src');
+}
+function resetPhotos(l){
+  for (const n of [1, 2]){ photoSlots[n] = { data: '', changed: false }; photoField(n).classList.remove('invalid'); showPhotoSlot(n); }
+  if (sheetPhotos && me && l && (l.photo1 || l.photo2)){
+    const who = me;
+    fetchPhotos(who).then(p => { if (me !== who) return; for (const n of [1, 2]) if (!photoSlots[n].changed){ photoSlots[n].data = p['photo' + n]; showPhotoSlot(n); } }).catch(() => {});
+  }
+}
+[1, 2].forEach(n => {
+  const f = photoField(n), input = f.querySelector('input[type=file]'), add = f.querySelector('.photo-add');
+  add.addEventListener('click', () => input.click());
+  input.addEventListener('change', async () => {
+    const file = input.files && input.files[0]; input.value = '';
+    if (!file) return;
+    f.classList.remove('invalid'); add.setAttribute('aria-busy', 'true'); photoBusy++;
+    try { photoSlots[n] = { data: await shrinkPhoto(file), changed: true }; showPhotoSlot(n); }
+    catch { f.classList.add('invalid'); }
+    finally { photoBusy--; add.removeAttribute('aria-busy'); }
+  });
+  f.querySelector('.photo-remove').addEventListener('click', () => { photoSlots[n] = { data: '', changed: true }; showPhotoSlot(n); add.focus(); });
+});
 let sending = false;
 $('#letter').addEventListener('submit', async e => {
   e.preventDefault();
@@ -1329,10 +1418,12 @@ $('#letter').addEventListener('submit', async e => {
   [[w1, v1], [link1, lk1 !== null], [w2, v2], [link2, lk2 !== null]].forEach(([i, v]) => { const bad = !v; i.closest('.field').classList.toggle('invalid', bad); bad ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'); if (bad && !firstBad) firstBad = i; });
   if (firstBad){ firstBad.focus(); return; }
   const links = sheetLinks ? { link1: lk1, link2: lk2 } : null;
+  if (photoBusy) return;                                   // a photo is still being shrunk
+  const photos = {}; if (sheetPhotos) for (const n of [1, 2]) if (photoSlots[n].changed) photos['photo' + n] = photoSlots[n].data;
   sending = true;
   const btn = $('#sendBtn'), label = $('#sendLabel');
   btn.disabled = true; label.textContent = t('sending', homeLang());
-  try { await saveLetter(me, v1, v2, null, links); }
+  try { await saveLetter(me, v1, v2, null, links, photos); }
   catch (err) {
     sending = false; btn.disabled = false; label.textContent = t('send', homeLang());
     showToast(() => $('#letter').requestSubmit());
@@ -1341,6 +1432,11 @@ $('#letter').addEventListener('submit', async e => {
   hideToast();
   const wasUnlocked = unlocked();
   letters[me] = { ...letters[me], wish1: v1, wish2: v2, ...(links || {}) };   // keep any saved meal/movie
+  if (Object.keys(photos).length){
+    const cached = photoCache[me] || { photo1: '', photo2: '' };
+    for (const n of [1, 2]) if (('photo' + n) in photos){ cached['photo' + n] = photos['photo' + n]; letters[me]['photo' + n] = !!photos['photo' + n]; photoSlots[n].changed = false; }
+    photoCache[me] = cached;
+  }
   await playEnvelope();
   sending = false; btn.disabled = false; label.textContent = t('send', homeLang());
   extrasThen = wasUnlocked ? 'route' : 'waiting';
@@ -1539,7 +1635,7 @@ function fillReveal(){
   rc.textContent = r;
   const l = letters[r];
   if (!l){ line(t('noLetter', L)); return; }
-  [['i.', l.wish1, l.link1], ['ii.', l.wish2, l.link2]].filter(([, w]) => w).forEach(([n, w, link]) => {
+  [['i.', l.wish1, l.link1, 1], ['ii.', l.wish2, l.link2, 2]].filter(([, w]) => w).forEach(([n, w, link, slot]) => {
     const li = document.createElement('li'), b = document.createElement('b'), sp = document.createElement('span');
     b.textContent = n; b.setAttribute('aria-hidden', 'true'); b.dir = 'ltr'; linkify(sp, w); sp.lang = ''; sp.dir = 'auto';
     // lay the line out in the direction of what was written (Farsi wish → numeral on the right)
@@ -1549,8 +1645,15 @@ function fillReveal(){
       const a = document.createElement('a'); a.className = 'wish-link'; a.href = link; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.dir = 'ltr'; a.title = link; a.textContent = shortUrl(link);
       sp.append(document.createElement('br'), a);
     }
+    if (l['photo' + slot]){
+      const img = document.createElement('img'); img.className = 'wish-photo'; img.hidden = true; img.alt = ''; img.dataset.slot = slot;
+      sp.append(img);
+    }
     li.append(b, sp); list.appendChild(li);
   });
+  if (l.photo1 || l.photo2) fetchPhotos(r).then(p => {
+    $$('#wishes .wish-photo').forEach(img => { const d = p['photo' + img.dataset.slot]; if (d){ img.src = d; img.hidden = false; } });
+  }).catch(() => {});
 }
 function showCardNow(){
   const gift = $('#gift'), card = $('#card');

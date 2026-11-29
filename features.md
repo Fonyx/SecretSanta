@@ -1,0 +1,22 @@
+features:
+
+- [done] wish text overflow: wish boxes now grow to show the whole wish (no hidden scrolling)
+- [done] text direction: set by the first letter typed (Farsi → right-to-left, English → left-to-right), only re-decided once the box is emptied
+- can I attach a photo
+- attach a link
+- increase the amount of text characters allowed on the form
+- optimise design for mobile as everyone will be using it there
+
+
+- note, mum has already put her data in, all changes are now data aware
+
+review notes (data safety):
+
+- char limit: 80 is enforced in Code.gs (MAX_LEN) AND index.html. Update + redeploy Code.gs FIRST
+  (Manage deployments → Edit → New version, same URL), then push index.html. Otherwise the sheet
+  silently cuts longer wishes to 80 while the page says "sent".
+- link: easiest data-safe option is turning URLs typed in a wish into tappable links on the reveal card.
+  No sheet change needed. Needs the char limit raised first, since links are long.
+- photo: needs Drive storage (re-authorise script), resizing images on the phone, a new column after
+  `updated` (never shift A–D), and the photo saved separately so a failed upload can't wipe wishes.
+- before any Code.gs change: File → Version history → name current version in the sheet as a backup.

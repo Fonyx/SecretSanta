@@ -103,7 +103,7 @@ button{font:inherit;color:inherit}
   backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .2s var(--ease-out),background .25s,border-color .25s,box-shadow .25s}
 .name-btn:hover{border-color:var(--gold);box-shadow:0 0 0 1px rgba(234,198,126,.3),0 8px 24px rgba(0,0,0,.25)}
 .name-btn:active{transform:scale(.97)}
-.name-btn:focus-visible,.btn:focus-visible,.link:focus-visible,input:focus-visible{outline:3px solid var(--gold-hi);outline-offset:3px}
+.name-btn:focus-visible,.btn:focus-visible,.link:focus-visible,.field textarea:focus-visible{outline:3px solid var(--gold-hi);outline-offset:3px}
 .name-btn[aria-pressed="true"]{background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:var(--ink);border-color:var(--gold-hi)}
 .couple-rule{display:flex;align-items:center;gap:var(--s3);color:rgba(234,198,126,.55);margin:var(--s5) 0 0;font-size:13px}
 .couple-rule::before,.couple-rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(234,198,126,.4),transparent)}
@@ -130,11 +130,11 @@ button{font:inherit;color:inherit}
 .letter .lede{color:var(--ink-soft);margin:6px 0 18px;max-width:none;min-height:0;font-size:15.5px;text-align:start}
 .field{position:relative;margin:0 0 18px}
 .field label{display:block;font:700 11.5px/1 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:#6e5b3a;margin-bottom:4px}
-.field input{width:100%;border:0;border-bottom:1.5px solid #cbb98f;background:transparent;font:600 26px/1.3 var(--f-hand), var(--f-fa);color:var(--ink);padding:6px 52px 6px 0;min-height:52px}
-.field input::placeholder{color:#b3a383;font-weight:500}
-.field input:focus{outline:none;border-bottom-color:var(--pom)}
-.field input:focus-visible{outline:none;box-shadow:0 2px 0 0 var(--pom)}
-.field .count{position:absolute;inset-inline-end:0;bottom:12px;font:500 12px/1 var(--f-ui);color:#7a6a4a}
+.field textarea{display:block;width:100%;border:0;border-bottom:1.5px solid #cbb98f;border-radius:0;background:transparent;font:600 26px/1.3 var(--f-hand), var(--f-fa);color:var(--ink);padding:6px 0;min-height:52px;resize:none;overflow:hidden;overflow-wrap:anywhere;field-sizing:content;-webkit-appearance:none;appearance:none}
+.field textarea::placeholder{color:#b3a383;font-weight:500}
+.field textarea:focus{outline:none;border-bottom-color:var(--pom)}
+.field textarea:focus-visible{outline:none;box-shadow:0 2px 0 0 var(--pom)}
+.field .count{position:absolute;top:100%;inset-inline-end:0;margin-top:5px;font:500 12px/1 var(--f-ui);color:#7a6a4a}
 .signoff{font:600 26px/1 var(--f-hand);color:var(--lapis);text-align:end;margin:4px 6px 18px}
 
 /* envelope (flight) */
@@ -253,11 +253,11 @@ button{font:inherit;color:inherit}
 @keyframes pickPop{50%{transform:scale(.97)}}
 
 /* letter */
-.field.invalid input{border-bottom-color:var(--pom)}
+.field.invalid textarea{border-bottom-color:var(--pom)}
 .field{margin-bottom:30px}
 .field .err{display:none;position:absolute;top:100%;inset-inline-start:0;font:500 13px/1.3 var(--f-ui);color:var(--pom);margin-top:3px}
 .field.invalid .err{display:block}
-.field input{font-family:"Caveat","Vazirmatn","Segoe Print",cursive;padding-right:0;padding-left:0;padding-inline-end:52px}
+.field textarea{font-family:"Caveat","Vazirmatn","Segoe Print",cursive;padding-right:0;padding-left:0}
 .letter .btn[disabled]{opacity:.75;cursor:progress}
 .signoff .who{font:inherit}
 
@@ -570,8 +570,8 @@ button{font:inherit;color:inherit}
       </svg>
       <h2 class="dear" id="dear" data-t="dear" tabindex="-1">Dear North Pole,</h2>
       <p class="lede" data-drift="letterLede" aria-live="off">Write two wishes for your Secret Santa — little things you would truly love.</p>
-      <div class="field"><label for="w1" data-t="wish1">Wish one</label><input id="w1" name="wish1" maxlength="80" data-tp="ph1" placeholder="Something cosy…" autocomplete="off" lang="" required aria-describedby="w1err"><span class="count" aria-hidden="true">0/80</span><div class="err" id="w1err" data-t="needWish">One more wish, please</div></div>
-      <div class="field"><label for="w2" data-t="wish2">Wish two</label><input id="w2" name="wish2" maxlength="80" data-tp="ph2" placeholder="Something fun…" autocomplete="off" lang="" required aria-describedby="w2err"><span class="count" aria-hidden="true">0/80</span><div class="err" id="w2err" data-t="needWish">One more wish, please</div></div>
+      <div class="field"><label for="w1" data-t="wish1">Wish one</label><textarea rows="1" id="w1" name="wish1" maxlength="80" data-tp="ph1" placeholder="Something cosy…" autocomplete="off" lang="" required aria-describedby="w1err" enterkeyhint="next"></textarea><span class="count" aria-hidden="true">0/80</span><div class="err" id="w1err" data-t="needWish">One more wish, please</div></div>
+      <div class="field"><label for="w2" data-t="wish2">Wish two</label><textarea rows="1" id="w2" name="wish2" maxlength="80" data-tp="ph2" placeholder="Something fun…" autocomplete="off" lang="" required aria-describedby="w2err" enterkeyhint="send"></textarea><span class="count" aria-hidden="true">0/80</span><div class="err" id="w2err" data-t="needWish">One more wish, please</div></div>
       <div class="signoff"><span data-t="signoff">Love,</span> <bdi class="who" lang="en"></bdi></div>
       <button class="btn btn-primary block" id="sendBtn" type="submit">
         <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#7e1529" stroke="#fbe3a8" stroke-width="1"/><path d="M12 6l1.6 3.4 3.7-.9-.9 3.7L20 12l-3.6 1.8.9 3.7-3.7-.9L12 20l-1.6-3.4-3.7.9.9-3.7L4 12l3.6-1.8-.9-3.7 3.7.9z" fill="#eac67e" transform="translate(12 12) scale(.55) translate(-12 -12)"/></svg>
@@ -1114,6 +1114,7 @@ async function loadThenRoute(){
 function enter(next, opts){
   if (next === 'letter') prefillLetter();
   go(next, opts);
+  if (next === 'letter') requestAnimationFrame(() => [w1, w2].forEach(fit));   // size to saved wishes once visible
   if (next === 'reveal'){ fillReveal(); showCardNow(); }
 }
 
@@ -1145,11 +1146,36 @@ const w1 = $('#w1'), w2 = $('#w2');
 function prefillLetter(){
   const l = letters[me];
   w1.value = l ? l.wish1 : ''; w2.value = l ? l.wish2 : '';
-  [w1, w2].forEach(i => { i.closest('.field').classList.remove('invalid'); i.removeAttribute('aria-invalid'); countChars(i); });
+  [w1, w2].forEach(i => { i.closest('.field').classList.remove('invalid'); i.removeAttribute('aria-invalid'); i.removeAttribute('dir'); refreshField(i); });
   const letter = $('#letter'); letter.getAnimations().forEach(a => a.cancel()); letter.style.opacity = '';
 }
 function countChars(i){ i.nextElementSibling.textContent = `${i.value.length}/80`; }
-[w1, w2].forEach(i => i.addEventListener('input', () => { countChars(i); if (i.value.trim()){ i.closest('.field').classList.remove('invalid'); i.removeAttribute('aria-invalid'); } }));
+// Direction follows the first real letter typed (Farsi → rtl, Latin → ltr) and stays put until the
+// field is emptied, so switching language mid-wish doesn't flip it. Empty → inherit the page direction.
+const RTL_CH = /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFC]/, STRONG_CH = /[A-Za-z\u00C0-\u024F\u0370-\u03FF\u0400-\u04FF\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFC]/;
+function syncDir(i){
+  if (!i.value.trim()){ i.removeAttribute('dir'); return; }
+  if (i.hasAttribute('dir')) return;
+  const ch = i.value.match(STRONG_CH);
+  if (ch) i.dir = RTL_CH.test(ch[0]) ? 'rtl' : 'ltr';
+}
+// Grow the box to fit the whole wish (fallback where CSS field-sizing isn't supported).
+function fit(i){ i.style.height = 'auto'; i.style.height = (i.scrollHeight + (i.offsetHeight - i.clientHeight)) + 'px'; }
+function refreshField(i){ syncDir(i); countChars(i); fit(i); }
+[w1, w2].forEach(i => {
+  i.addEventListener('input', () => {
+    if (/[\r\n]/.test(i.value)){ const p = i.selectionStart; i.value = i.value.replace(/\r?\n|\r/g, ' '); i.setSelectionRange(p, p); }  // pasted line breaks → spaces
+    refreshField(i);
+    if (i.value.trim()){ i.closest('.field').classList.remove('invalid'); i.removeAttribute('aria-invalid'); }
+  });
+  // Enter never adds a line break: wish one → wish two, wish two → seal & send
+  i.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.isComposing) return;
+    e.preventDefault();
+    i === w1 ? w2.focus() : $('#letter').requestSubmit();
+  });
+});
+addEventListener('resize', () => [w1, w2].forEach(fit), {passive:true});
 let sending = false;
 $('#letter').addEventListener('submit', async e => {
   e.preventDefault();

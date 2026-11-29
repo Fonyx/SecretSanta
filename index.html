@@ -274,6 +274,10 @@ button{font:inherit;color:inherit}
 .feast .pick .ic{flex:none;width:1.3em;text-align:center}
 .feast .pick bdi{flex:1}
 .feast .pick[dir=rtl] bdi{text-align:right}
+.letter-budget{display:inline-flex;align-items:center;gap:10px;margin:-6px 0 20px;padding:8px 14px;border-radius:999px;background:linear-gradient(180deg,var(--lapis-2),var(--lapis));color:var(--gold-hi);font:650 14.5px/1 var(--f-ui)}
+.letter-budget span{font:600 11px/1 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:#c9d3ff}
+.letter-budget span:lang(fa){letter-spacing:0;font-size:12.5px}
+.letter-budget bdi{font:inherit}
 .field.link-field{margin-top:-18px}
 .field.link-field[hidden]{display:none}
 .field.link-field label{font-size:10.5px;color:#8a7a5a}
@@ -607,6 +611,7 @@ button{font:inherit;color:inherit}
       </svg>
       <h2 class="dear" id="dear" data-t="dear" tabindex="-1">Dear North Pole,</h2>
       <p class="lede" data-drift="letterLede" aria-live="off">Write two wishes for your Secret Santa — little things you would truly love.</p>
+      <div class="letter-budget"><span data-t="budget">Budget</span><bdi class="budget-amt" lang="en" dir="ltr"></bdi></div>
       <div class="field"><label for="w1" data-t="wish1">Wish one</label><textarea rows="1" id="w1" name="wish1" maxlength="80" data-max="200" data-tp="ph1" placeholder="Something cosy…" autocomplete="off" lang="" required aria-describedby="w1err" enterkeyhint="next" data-next="#w2" data-next-link="#link1"></textarea><span class="count" aria-hidden="true">0/80</span><div class="err" id="w1err" data-t="needWish">One more wish, please</div></div>
       <div class="field link-field" hidden><label for="link1" data-t="linkLabel">Link (optional)</label><textarea rows="1" id="link1" name="link1" maxlength="500" data-tp="phLink" placeholder="Paste a link…" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="url" dir="ltr" lang="en" aria-describedby="link1err" enterkeyhint="next" data-next="#w2"></textarea><div class="err" id="link1err" data-t="badLink">That doesn’t look like a link</div></div>
       <div class="field"><label for="w2" data-t="wish2">Wish two</label><textarea rows="1" id="w2" name="wish2" maxlength="80" data-max="200" data-tp="ph2" placeholder="Something fun…" autocomplete="off" lang="" required aria-describedby="w2err" enterkeyhint="send" data-next-link="#link2"></textarea><span class="count" aria-hidden="true">0/80</span><div class="err" id="w2err" data-t="needWish">One more wish, please</div></div>
@@ -741,6 +746,7 @@ button{font:inherit;color:inherit}
    ========================================================================= */
 const SHEET_URL = 'https://script.google.com/macros/s/AKfycbzXBn2Sf5yi73AFXKuVBT4qQFT6D42qUM-Mkh57Ha3Aebs7OmQUtGuEsMN8WOZhGufhPQ/exec';
 const BUDGET    = '$200 AUD';
+const BUDGET_EUR = '≈ €125';                   // A$200 ≈ €123 (Nov 2026, ~0.615 EUR/AUD), rounded
 const DEADLINE  = '2026-12-07T23:59:59+11:00'; // last moment for letters: 7 Dec 2026, 23:59 Sydney time (AEDT = UTC+11)
 const POLL_MS   = 20000;                       // how often the waiting screen checks for new letters
 
@@ -752,8 +758,8 @@ const PEOPLE = [
   { name: 'Naghmeh',  langs: ['fa', 'en'] },
   { name: 'Jeni',     langs: ['en', 'fr'] },
   { name: 'Ian',      langs: ['en', 'fr'] },
-  { name: 'Neda',     langs: ['fa', 'de', 'en'] },
-  { name: 'Khesha',   langs: ['fa', 'de', 'en'] },
+  { name: 'Neda',     langs: ['fa', 'de', 'en'], eur: true },
+  { name: 'Khesha',   langs: ['fa', 'de', 'en'], eur: true },
 ];
 /*PEOPLE:END*/
 
@@ -1041,6 +1047,8 @@ addEventListener('scroll', () => resetDrift(true), {passive:true});
 /* =========================================================================
    LANGUAGE APPLICATION (home language for the chosen person)
    ========================================================================= */
+// euro first for the people who shop in euros, dollars first for everyone else
+function budgetText(){ return me && personOf(me).eur ? `${BUDGET_EUR} · ${BUDGET}` : `${BUDGET} · ${BUDGET_EUR}`; }
 function deadlineDate(lang){
   return new Intl.DateTimeFormat(LOCALE[lang] || 'en-AU', {day:'numeric', month:'long', year:'numeric', timeZone:'Australia/Sydney'}).format(new Date(deadlineMs));
 }
@@ -1056,7 +1064,7 @@ function applyLang(){
   $('#deadlineText').textContent = t('deadline', L, {date: deadlineDate(L)});
   $('#toastRetry').textContent = t('retry', L);
   $('.who').textContent = me || '';
-  $('#budget').textContent = BUDGET;
+  const bt = budgetText(); $('#budget').textContent = bt; $$('.budget-amt').forEach(el => { el.textContent = bt; });
   updateCounter(letterCount(), false);
 }
 
@@ -1094,7 +1102,7 @@ async function withTimeout(promiseFn, ms = 15000){
   try { return await promiseFn(ctl.signal); } finally { clearTimeout(tm); }
 }
 async function fetchLetters(){
-  if (DEMO){ const all = demoAll(); return normalize(Object.keys(all).map(name => ({ name, ...all[name] }))); }
+  if (DEMO){ applyWishLimit(); applyLinkSupport(); const all = demoAll(); return normalize(Object.keys(all).map(name => ({ name, ...all[name] }))); }
   const url = SHEET_URL + (SHEET_URL.includes('?') ? '&' : '?') + 't=' + Date.now();
   const j = await withTimeout(async signal => { const r = await fetch(url, { cache:'no-store', signal }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
   if (!j || !j.ok) throw new Error('Bad reply');

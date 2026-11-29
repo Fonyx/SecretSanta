@@ -4,12 +4,15 @@
  * Paste this into Extensions → Apps Script of your Google Sheet, then
  * Deploy → New deployment → Web app → Execute as: Me, Who has access: Anyone.
  *
- * Sheet tab "Wishes", columns: name | wish1 | wish2 | updated   (created automatically).
+ * Sheet tab "Wishes", columns: name | wish1 | wish2 | updated | meal | movie   (created automatically).
+ * meal/movie were added later, AFTER `updated`, so columns A–D never move.
  *
- *   GET  <url>            → { ok:true, letters:[{name, wish1, wish2}] }
+ *   GET  <url>            → { ok:true, letters:[{name, wish1, wish2, meal, movie}] }
  *   GET  <url>?callback=f → same, as JSONP:  f({...});
- *   POST <url>  body = JSON text {name, wish1, wish2}  (Content-Type: text/plain)
- *                         → { ok:true }  (insert or update by name)
+ *   POST <url>  body = JSON text {name, wish1, wish2[, meal, movie]}  (Content-Type: text/plain)
+ *                         → { ok:true, extras:true }  (insert or update by name)
+ *                         meal/movie are optional and only written when present in the body,
+ *                         so a page that doesn't send them can never blank them.
  *
  * Wishes are not secret. The draw is NOT stored here — it lives (obfuscated) in index.html.
  */
@@ -42,6 +45,7 @@ function doPost(e) {
   if (!name) return respond_({ ok: false, error: 'unknown name' });
   var wish1 = clean_(data.wish1), wish2 = clean_(data.wish2);
   if (!wish1 || !wish2) return respond_({ ok: false, error: 'two wishes please' });
+  var hasExtras = data.hasOwnProperty('meal') || data.hasOwnProperty('movie');
 
   var lock = LockService.getScriptLock();
   try {
@@ -63,11 +67,12 @@ function doPost(e) {
     // Columns A–C are plain text so a wish like "=SUM(1)" or "+1 jumper" is stored as typed, never as a formula.
     sheet.getRange(row, 1, 1, 3).setNumberFormat('@').setValues([[name, wish1, wish2]]);
     sheet.getRange(row, 4).setValue(new Date());
+    if (hasExtras) sheet.getRange(row, 5, 1, 2).setNumberFormat('@').setValues([[clean_(data.meal), clean_(data.movie)]]);
     SpreadsheetApp.flush();
   } finally {
     lock.releaseLock();
   }
-  return respond_({ ok: true });
+  return respond_({ ok: true, extras: true });
 }
 
 /* ---------- helpers ---------- */
@@ -80,6 +85,8 @@ function sheet_() {
     sh.getRange(1, 1, 1, 4).setValues([['name', 'wish1', 'wish2', 'updated']]).setFontWeight('bold');
     sh.setFrozenRows(1);
   }
+  // headers for the later meal/movie columns (only touches row 1, E–F)
+  if (!sh.getRange(1, 5).getValue()) sh.getRange(1, 5, 1, 2).setValues([['meal', 'movie']]).setFontWeight('bold');
   return sh;
 }
 
@@ -87,7 +94,7 @@ function readLetters_() {
   var sh = sheet_();
   var last = sh.getLastRow();
   if (last < 2) return [];
-  var rows = sh.getRange(2, 1, last - 1, 3).getValues();
+  var rows = sh.getRange(2, 1, last - 1, 6).getValues();
   var seen = {}, out = [];
   for (var i = 0; i < rows.length; i++) {
     var name = canonicalName_(rows[i][0]);
@@ -95,7 +102,7 @@ function readLetters_() {
     var w1 = clean_(rows[i][1]), w2 = clean_(rows[i][2]);
     if (!w1 && !w2) continue;
     seen[name] = true;
-    out.push({ name: name, wish1: w1, wish2: w2 });
+    out.push({ name: name, wish1: w1, wish2: w2, meal: clean_(rows[i][4]), movie: clean_(rows[i][5]) });
   }
   return out;
 }

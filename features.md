@@ -2,6 +2,8 @@ features:
 
 - [done] wish text overflow: wish boxes now grow to show the whole wish (no hidden scrolling)
 - [done] text direction: set by the first letter typed (Farsi → right-to-left, English → left-to-right), only re-decided once the box is emptied
+- [done, needs Code.gs redeploy] optional Christmas Day card after the letter: a meal/treat + a movie, shown to the whole family
+  on the waiting/reveal screens. Stored in sheet columns E (meal), F (movie).
 - can I attach a photo
 - attach a link
 - increase the amount of text characters allowed on the form

@@ -76,13 +76,13 @@ button{font:inherit;color:inherit}
 .globe-wrap{position:relative;width:min(68vw,300px);aspect-ratio:320/380;transition:width .9s var(--ease-out), margin .9s var(--ease-out);
   margin:var(--s2) 0 var(--s4)}
 .globe-wrap svg{width:100%;height:100%;display:block;overflow:visible}
-.stage[data-scene="letter"] .globe-wrap{width:118px;margin:0 0 calc(-1 * var(--s2))}
+.stage[data-scene="letter"] .globe-wrap,.stage[data-scene="extras"] .globe-wrap{width:118px;margin:0 0 calc(-1 * var(--s2))}
 .stage[data-scene="reveal"] .globe-wrap{width:150px;margin:0 0 var(--s2)}
 .stage[data-scene="waiting"] .globe-wrap,.stage[data-scene="shake"] .globe-wrap{width:min(86vw,350px)}
 
 .panel{display:none;width:100%;text-align:center}
 .stage[data-scene="loading"] .p-loading,.stage[data-scene="welcome"] .p-welcome,.stage[data-scene="letter"] .p-letter,.stage[data-scene="waiting"] .p-waiting,
-.stage[data-scene="shake"] .p-shake,.stage[data-scene="reveal"] .p-reveal{display:block;animation:panelIn .7s var(--ease-out) both}
+.stage[data-scene="shake"] .p-shake,.stage[data-scene="reveal"] .p-reveal,.stage[data-scene="extras"] .p-extras{display:block;animation:panelIn .7s var(--ease-out) both}
 @keyframes panelIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
 /* ---- type ---- */
@@ -117,7 +117,7 @@ button{font:inherit;color:inherit}
 .btn-ghost{background:transparent;color:var(--cream);border:1px solid rgba(234,198,126,.45)}
 .btn.block{width:100%}
 .link{background:none;border:0;color:var(--muted);font:500 15px/1 var(--f-ui);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(185,191,220,.5);cursor:pointer;padding:14px 10px;min-height:44px}
-.foot-links{display:flex;justify-content:center;gap:var(--s4);margin-top:var(--s3)}
+.foot-links{display:flex;flex-wrap:wrap;justify-content:center;column-gap:var(--s3);margin-top:var(--s3)}
 
 /* ---- letter ---- */
 .letter{position:relative;margin:var(--s4) auto 0;text-align:start;color:var(--ink);background:var(--paper);border-radius:8px;padding:28px 22px 22px;
@@ -260,6 +260,20 @@ button{font:inherit;color:inherit}
 .field textarea{font-family:"Caveat","Vazirmatn","Segoe Print",cursive;padding-right:0;padding-left:0}
 .letter .btn[disabled]{opacity:.75;cursor:progress}
 .signoff .who{font:inherit}
+
+/* Christmas Day extras (meal + movie) */
+.extras .dear{margin-inline-end:0}
+.extras .skip{display:block;margin:6px auto 0;color:var(--ink-soft)}
+.feast{margin:var(--s5) auto 0;max-width:420px;text-align:start;padding:18px 20px 20px;border-radius:var(--r-m);background:rgba(255,255,255,.06);border:1px solid rgba(234,198,126,.28)}
+.feast[hidden]{display:none}
+.feast .eyebrow{margin:0 0 14px}
+.feast ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.feast li{display:grid;gap:3px}
+.feast .who{font:500 19px/1.2 var(--f-display);color:var(--gold-hi)}
+.feast .pick{display:flex;gap:8px;align-items:baseline;font:400 15.5px/1.45 "Figtree","Vazirmatn",system-ui,sans-serif;color:var(--cream);overflow-wrap:anywhere}
+.feast .pick .ic{flex:none;width:1.3em;text-align:center}
+.feast .pick bdi{flex:1}
+.feast .pick[dir=rtl] bdi{text-align:right}
 
 /* waiting */
 .counter span{display:inline-block}
@@ -570,7 +584,7 @@ button{font:inherit;color:inherit}
       </svg>
       <h2 class="dear" id="dear" data-t="dear" tabindex="-1">Dear North Pole,</h2>
       <p class="lede" data-drift="letterLede" aria-live="off">Write two wishes for your Secret Santa — little things you would truly love.</p>
-      <div class="field"><label for="w1" data-t="wish1">Wish one</label><textarea rows="1" id="w1" name="wish1" maxlength="80" data-tp="ph1" placeholder="Something cosy…" autocomplete="off" lang="" required aria-describedby="w1err" enterkeyhint="next"></textarea><span class="count" aria-hidden="true">0/80</span><div class="err" id="w1err" data-t="needWish">One more wish, please</div></div>
+      <div class="field"><label for="w1" data-t="wish1">Wish one</label><textarea rows="1" id="w1" name="wish1" maxlength="80" data-tp="ph1" placeholder="Something cosy…" autocomplete="off" lang="" required aria-describedby="w1err" enterkeyhint="next" data-next="#w2"></textarea><span class="count" aria-hidden="true">0/80</span><div class="err" id="w1err" data-t="needWish">One more wish, please</div></div>
       <div class="field"><label for="w2" data-t="wish2">Wish two</label><textarea rows="1" id="w2" name="wish2" maxlength="80" data-tp="ph2" placeholder="Something fun…" autocomplete="off" lang="" required aria-describedby="w2err" enterkeyhint="send"></textarea><span class="count" aria-hidden="true">0/80</span><div class="err" id="w2err" data-t="needWish">One more wish, please</div></div>
       <div class="signoff"><span data-t="signoff">Love,</span> <bdi class="who" lang="en"></bdi></div>
       <button class="btn btn-primary block" id="sendBtn" type="submit">
@@ -581,13 +595,26 @@ button{font:inherit;color:inherit}
     <div class="foot-links"><button class="link" type="button" data-act="notyou" data-t="notYou">Not you?</button></div>
   </section>
 
+  <!-- ======================= SCENE 2b — CHRISTMAS DAY EXTRAS (optional) ======================= -->
+  <section class="panel p-extras" aria-labelledby="extrasTitle">
+    <form class="letter extras" id="extras" novalidate>
+      <h2 class="dear" id="extrasTitle" data-t="extrasTitle" tabindex="-1">And for Christmas Day…</h2>
+      <p class="lede" data-t="extrasLede">Optional: a meal or treat you’d love on the table, and a movie to watch together. Everyone will see these.</p>
+      <div class="field"><label for="meal" data-t="meal">A meal or treat</label><textarea rows="1" id="meal" name="meal" maxlength="80" data-tp="phMeal" placeholder="Something delicious…" autocomplete="off" lang="" enterkeyhint="next" data-next="#movie"></textarea><span class="count" aria-hidden="true">0/80</span></div>
+      <div class="field"><label for="movie" data-t="movie">A movie to watch</label><textarea rows="1" id="movie" name="movie" maxlength="80" data-tp="phMovie" placeholder="A Christmas classic…" autocomplete="off" lang="" enterkeyhint="done"></textarea><span class="count" aria-hidden="true">0/80</span></div>
+      <button class="btn btn-primary block" id="extrasBtn" type="submit"><span id="extrasLabel" data-t="save">Save</span></button>
+      <button class="link skip" type="button" data-act="skip" data-t="skip">Skip</button>
+    </form>
+  </section>
+
   <!-- ======================= SCENE 3 — WAITING ======================= -->
   <section class="panel p-waiting">
     <div class="eyebrow" data-drift="waitEyebrow" aria-live="off" tabindex="-1" id="waitTop">Your letter is on its way</div>
     <p class="counter" id="counter" role="status"><span id="count">0</span> <small id="ofTotal">of 7</small></p>
     <p class="lede" data-drift="waitLede" aria-live="off">letters have reached the North Pole. The globe will clear when everyone's has arrived.</p>
     <div class="deadline"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#eac67e" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="deadlineText">Letters by 7 December 2026</span></div>
-    <div class="foot-links"><button class="link" type="button" data-act="edit" data-t="edit">Edit my letter</button><button class="link" type="button" data-act="notyou" data-t="notYou">Not you?</button></div>
+    <div class="foot-links"><button class="link" type="button" data-act="edit" data-t="edit">Edit my letter</button><button class="link" type="button" data-act="extras" data-t="editExtras">My meal &amp; movie</button><button class="link" type="button" data-act="notyou" data-t="notYou">Not you?</button></div>
+    <section class="feast" hidden aria-labelledby="feastW"><h3 class="eyebrow" id="feastW" data-t="feastTitle">Christmas Day</h3><ul></ul></section>
   </section>
 
   <!-- ======================= SCENE 4 — SHAKE ======================= -->
@@ -642,7 +669,8 @@ button{font:inherit;color:inherit}
     </div>
     <div class="foot-links" style="margin-top:18px"><button class="btn btn-ghost" type="button" data-act="replay">
       <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg><span data-t="shakeAgain">Shake again</span></button></div>
-    <div class="foot-links links"><button class="link" type="button" data-act="edit" data-t="edit">Edit my letter</button><button class="link" type="button" data-act="notyou" data-t="notYou">Not you?</button></div>
+    <div class="foot-links links"><button class="link" type="button" data-act="edit" data-t="edit">Edit my letter</button><button class="link" type="button" data-act="extras" data-t="editExtras">My meal &amp; movie</button><button class="link" type="button" data-act="notyou" data-t="notYou">Not you?</button></div>
+    <section class="feast" hidden aria-labelledby="feastR"><h3 class="eyebrow" id="feastR" data-t="feastTitle">Christmas Day</h3><ul></ul></section>
   </section>
 </main>
 
@@ -743,6 +771,20 @@ const TEXT = {
   netErr:      { en:'The North Pole post is a bit slow right now. Please try again.', de:'Die Nordpol-Post ist gerade langsam. Bitte versuch es noch einmal.',
                  fa:'پست قطب شمال کمی کند است. لطفاً دوباره امتحان کن.', fr:'La poste du pôle Nord est un peu lente. Réessaie, s’il te plaît.' },
   retry:       { en:'Try again', de:'Nochmal', fa:'دوباره', fr:'Réessayer' },
+  extrasTitle: { en:'And for Christmas Day…', de:'Und für den Weihnachtstag…', fa:'و برای روز کریسمس…', fr:'Et pour le jour de Noël…' },
+  extrasLede:  { en:'Optional: a meal or treat you’d love on the table, and a movie to watch together. Everyone will see these.',
+                 de:'Freiwillig: ein Gericht oder eine Leckerei, die du dir auf dem Tisch wünschst, und ein Film für alle. Alle können das sehen.',
+                 fa:'اختیاری: غذا یا خوراکی‌ای که دوست داری سر سفره باشد، و فیلمی برای تماشای دسته‌جمعی. همه این‌ها را می‌بینند.',
+                 fr:'Facultatif : un plat ou une gourmandise que tu aimerais à table, et un film à regarder ensemble. Tout le monde les verra.' },
+  meal:        { en:'A meal or treat', de:'Ein Gericht oder eine Leckerei', fa:'یک غذا یا خوراکی', fr:'Un plat ou une gourmandise' },
+  movie:       { en:'A movie to watch', de:'Ein Film zum Anschauen', fa:'یک فیلم برای تماشا', fr:'Un film à regarder' },
+  phMeal:      { en:'Something delicious…', de:'Etwas Leckeres…', fa:'چیزی خوشمزه…', fr:'Quelque chose de délicieux…' },
+  phMovie:     { en:'A Christmas classic…', de:'Ein Weihnachtsklassiker…', fa:'یک فیلم کلاسیک کریسمسی…', fr:'Un classique de Noël…' },
+  save:        { en:'Save', de:'Speichern', fa:'ذخیره', fr:'Enregistrer' },
+  saving:      { en:'Saving…', de:'Wird gespeichert…', fa:'در حال ذخیره…', fr:'Enregistrement…' },
+  skip:        { en:'Skip', de:'Überspringen', fa:'رد شدن', fr:'Passer' },
+  editExtras:  { en:'My meal & movie', de:'Mein Essen & Film', fa:'غذا و فیلم من', fr:'Mon plat et mon film' },
+  feastTitle:  { en:'Christmas Day', de:'Weihnachtstag', fa:'روز کریسمس', fr:'Le jour de Noël' },
 };
 const GREET_SEQ = ['en', 'de', 'fa', 'fr'];
 const LOCALE = { en:'en-AU', de:'de-DE', fa:'fa-IR-u-ca-gregory', fr:'fr-FR' };
@@ -775,7 +817,7 @@ function t(key, lang, vars){
    ========================================================================= */
 const DEMO = !SHEET_URL;
 let me = personOf(store.get(K_ME)) ? store.get(K_ME) : null;
-let letters = {};            // name -> { wish1, wish2 }
+let letters = {};            // name -> { wish1, wish2, meal, movie }
 let lettersLoaded = false;
 let scene = 'loading';
 const deadlineMs = Date.parse(DEADLINE);
@@ -986,7 +1028,7 @@ function normalize(list){
   (Array.isArray(list) ? list : []).forEach(l => {
     if (!l || !personOf(l.name)) return;
     const w1 = clean(l.wish1), w2 = clean(l.wish2);
-    if (w1 || w2) out[l.name] = { wish1: w1, wish2: w2 };
+    if (w1 || w2) out[l.name] = { wish1: w1, wish2: w2, meal: clean(l.meal), movie: clean(l.movie) };
   });
   return out;
 }
@@ -1002,16 +1044,19 @@ async function fetchLetters(){
   if (!j || !j.ok) throw new Error('Bad reply');
   return normalize(j.letters);
 }
-async function saveLetter(name, wish1, wish2){
-  if (DEMO){ const all = demoAll(); all[name] = { wish1, wish2, updated: new Date().toISOString() }; store.set(K_DEMO, JSON.stringify(all)); await sleep(250); return; }
+// extras = { meal, movie } only when saving the Christmas Day card; without it the sheet keeps the saved picks.
+async function saveLetter(name, wish1, wish2, extras){
+  const body = extras ? { name, wish1, wish2, meal: extras.meal, movie: extras.movie } : { name, wish1, wish2 };
+  if (DEMO){ const all = demoAll(); all[name] = { ...all[name], ...body, updated: new Date().toISOString() }; delete all[name].name; store.set(K_DEMO, JSON.stringify(all)); await sleep(250); return; }
   const j = await withTimeout(async signal => {
-    const r = await fetch(SHEET_URL, { method:'POST', body: JSON.stringify({ name, wish1, wish2 }), headers:{ 'Content-Type':'text/plain;charset=utf-8' }, signal });
+    const r = await fetch(SHEET_URL, { method:'POST', body: JSON.stringify(body), headers:{ 'Content-Type':'text/plain;charset=utf-8' }, signal });
     if (!r.ok) throw new Error('HTTP ' + r.status); return r.json();
   });
   if (!j || !j.ok) throw new Error((j && j.error) || 'Save failed');
+  if (extras && !j.extras) throw new Error('Sheet script is out of date (no meal/movie support)');   // never claim a save the sheet ignored
 }
 async function loadLetters(silent){
-  try { letters = await fetchLetters(); lettersLoaded = true; hideToast(); updateCounter(letterCount(), lettersLoaded); return true; }
+  try { letters = await fetchLetters(); lettersLoaded = true; hideToast(); updateCounter(letterCount(), lettersLoaded); renderFeast(); return true; }
   catch (e) { if (!silent) showToast(); return false; }
 }
 
@@ -1072,7 +1117,7 @@ function go(next, { back = false } = {}){
   scene = next;
   stage.classList.toggle('back', back);
   stage.dataset.scene = next;
-  applyLang();
+  applyLang(); renderFeast();
   svg.classList.toggle('is-frosted', next === 'waiting');
   svg.classList.remove('show-labels', 'swirling');
   $('#snow').classList.remove('swirl');
@@ -1097,7 +1142,7 @@ function go(next, { back = false } = {}){
 
   scrollTo({ top: 0 });
   driftIdx = 0; scheduleDrift();
-  const focusEl = { loading:'.p-loading .lede', welcome:'#hello', letter:'#dear', waiting:'#waitTop', shake:'#shakeTitle', reveal:'#rcpt' }[next];
+  const focusEl = { loading:'.p-loading .lede', welcome:'#hello', letter:'#dear', extras:'#extrasTitle', waiting:'#waitTop', shake:'#shakeTitle', reveal:'#rcpt' }[next];
   if (focusEl && document.activeElement && document.activeElement !== document.body) $(focusEl)?.focus({ preventScroll:true });
 }
 function routeFor(){
@@ -1113,8 +1158,9 @@ async function loadThenRoute(){
 // enter a scene with its setup
 function enter(next, opts){
   if (next === 'letter') prefillLetter();
+  if (next === 'extras') prefillExtras();
   go(next, opts);
-  if (next === 'letter') requestAnimationFrame(() => [w1, w2].forEach(fit));   // size to saved wishes once visible
+  if (next === 'letter' || next === 'extras') requestAnimationFrame(() => FIELDS.forEach(fit));   // size to saved text once visible
   if (next === 'reveal'){ fillReveal(); showCardNow(); }
 }
 
@@ -1162,20 +1208,21 @@ function syncDir(i){
 // Grow the box to fit the whole wish (fallback where CSS field-sizing isn't supported).
 function fit(i){ i.style.height = 'auto'; i.style.height = (i.scrollHeight + (i.offsetHeight - i.clientHeight)) + 'px'; }
 function refreshField(i){ syncDir(i); countChars(i); fit(i); }
-[w1, w2].forEach(i => {
+const meal = $('#meal'), movie = $('#movie'), FIELDS = [w1, w2, meal, movie];
+FIELDS.forEach(i => {
   i.addEventListener('input', () => {
     if (/[\r\n]/.test(i.value)){ const p = i.selectionStart; i.value = i.value.replace(/\r?\n|\r/g, ' '); i.setSelectionRange(p, p); }  // pasted line breaks → spaces
     refreshField(i);
     if (i.value.trim()){ i.closest('.field').classList.remove('invalid'); i.removeAttribute('aria-invalid'); }
   });
-  // Enter never adds a line break: wish one → wish two, wish two → seal & send
+  // Enter never adds a line break: move to the next box, or submit from the last one
   i.addEventListener('keydown', e => {
     if (e.key !== 'Enter' || e.isComposing) return;
     e.preventDefault();
-    i === w1 ? w2.focus() : $('#letter').requestSubmit();
+    i.dataset.next ? $(i.dataset.next).focus() : i.form.requestSubmit();
   });
 });
-addEventListener('resize', () => [w1, w2].forEach(fit), {passive:true});
+addEventListener('resize', () => FIELDS.forEach(fit), {passive:true});
 let sending = false;
 $('#letter').addEventListener('submit', async e => {
   e.preventDefault();
@@ -1195,13 +1242,70 @@ $('#letter').addEventListener('submit', async e => {
   }
   hideToast();
   const wasUnlocked = unlocked();
-  letters[me] = { wish1: v1, wish2: v2 };
+  letters[me] = { ...letters[me], wish1: v1, wish2: v2 };   // keep any saved meal/movie
   await playEnvelope();
   sending = false; btn.disabled = false; label.textContent = t('send', homeLang());
-  if (wasUnlocked) return enter(routeFor());     // an edit after the globe already cleared
-  go('waiting');
-  checkUnlock(1200);
+  extrasThen = wasUnlocked ? 'route' : 'waiting';
+  enter('extras');
+  setTimeout(() => meal.focus({ preventScroll:true }), RM ? 0 : 700);
 });
+
+/* ---------- Christmas Day extras (optional meal + movie) ---------- */
+let extrasThen = 'route', savingExtras = false;
+function prefillExtras(){
+  const l = letters[me] || {};
+  meal.value = l.meal || ''; movie.value = l.movie || '';
+  [meal, movie].forEach(i => { i.removeAttribute('dir'); refreshField(i); });
+}
+function leaveExtras(){
+  const then = extrasThen; extrasThen = 'route';
+  if (then === 'waiting'){ go('waiting'); checkUnlock(1200); }
+  else enter(routeFor());
+}
+$('#extras').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (savingExtras) return;
+  const l = letters[me];
+  if (!l) return enter('letter');                      // no letter yet: wishes come first
+  const m = clean(meal.value), v = clean(movie.value);
+  if (m === (l.meal || '') && v === (l.movie || '')) return leaveExtras();   // nothing changed
+  savingExtras = true;
+  const btn = $('#extrasBtn'), label = $('#extrasLabel');
+  btn.disabled = true; label.textContent = t('saving', homeLang());
+  try { await saveLetter(me, l.wish1, l.wish2, { meal: m, movie: v }); }
+  catch (err) {
+    savingExtras = false; btn.disabled = false; label.textContent = t('save', homeLang());
+    showToast(() => $('#extras').requestSubmit());
+    return;
+  }
+  hideToast();
+  letters[me] = { ...l, meal: m, movie: v };
+  savingExtras = false; btn.disabled = false; label.textContent = t('save', homeLang());
+  leaveExtras();
+});
+
+/* ---------- family list of Christmas Day picks ---------- */
+function textDir(s){ const ch = String(s).match(STRONG_CH); return ch && RTL_CH.test(ch[0]) ? 'rtl' : 'ltr'; }
+function renderFeast(){
+  const picks = PEOPLE.map(p => [p.name, letters[p.name]]).filter(([, l]) => l && (l.meal || l.movie));
+  const L = homeLang();
+  $$('.feast').forEach(box => {
+    box.hidden = !picks.length;
+    const ul = box.querySelector('ul'); ul.innerHTML = '';
+    picks.forEach(([name, l]) => {
+      const li = document.createElement('li');
+      const who = document.createElement('div'); who.className = 'who'; who.lang = 'en'; who.dir = 'ltr'; who.textContent = name; li.appendChild(who);
+      [['🍽️', 'meal', l.meal], ['🎬', 'movie', l.movie]].filter(([, , v]) => v).forEach(([ic, key, v]) => {
+        const row = document.createElement('div'); row.className = 'pick'; row.dir = textDir(v);
+        const i = document.createElement('span'); i.className = 'ic'; i.textContent = ic; i.setAttribute('aria-hidden', 'true');
+        const sr = document.createElement('span'); sr.className = 'sr'; sr.lang = L; sr.textContent = t(key, L) + ': ';
+        const b = document.createElement('bdi'); b.textContent = v;
+        row.append(i, sr, b); li.appendChild(row);
+      });
+      ul.appendChild(li);
+    });
+  });
+}
 
 /* ---------- envelope flight ---------- */
 function playEnvelope(){
@@ -1355,6 +1459,12 @@ document.addEventListener('click', e => {
   } else if (act === 'edit'){
     enter('letter');
     setTimeout(() => w1.focus({ preventScroll:true }), RM ? 0 : 700);
+  } else if (act === 'extras'){
+    extrasThen = 'route';
+    enter('extras');
+    setTimeout(() => meal.focus({ preventScroll:true }), RM ? 0 : 700);
+  } else if (act === 'skip'){
+    leaveExtras();
   } else if (act === 'replay'){
     go('shake'); doShake();
   }

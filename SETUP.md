@@ -122,7 +122,7 @@ node draw.mjs            # makes a new random draw and writes it into index.html
 node draw.mjs --check    # double-checks the draw in index.html                   → PASS
 ```
 
-- The draw follows these rules: everyone gives one gift and gets one, nobody gets themselves, and nobody gets their partner (Nicholas ↔ Naghmeh, Jeni ↔ Ian, Neda ↔ Khesha).
+- The draw follows these rules: everyone gives one gift and gets one, nobody gets themselves, and nobody gets their partner (Nicholas ↔ Naghmeh, Jeni ↔ Ian, Neda ↔ Khasha).
 - The script only prints **PASS** or **FAIL**. It never shows the pairings.
 - If you change the people, update the names in **three** places: `PEOPLE` in `index.html`, `PEOPLE` in `Code.gs` (then redeploy, see the note in step 3), and `PEOPLE`/`PARTNERS` at the top of `draw.mjs`. Then run the draw again.
 - If someone has already revealed and you redo the draw, they can tap **Shake again** to see their new person.

@@ -76,13 +76,13 @@ button{font:inherit;color:inherit}
 .globe-wrap{position:relative;width:min(68vw,300px);aspect-ratio:320/380;transition:width .9s var(--ease-out), margin .9s var(--ease-out);
   margin:var(--s2) 0 var(--s4)}
 .globe-wrap svg{width:100%;height:100%;display:block;overflow:visible}
-.stage[data-scene="letter"] .globe-wrap,.stage[data-scene="extras"] .globe-wrap{width:118px;margin:0 0 calc(-1 * var(--s2))}
-.stage[data-scene="reveal"] .globe-wrap{width:150px;margin:0 0 var(--s2)}
-.stage[data-scene="waiting"] .globe-wrap,.stage[data-scene="shake"] .globe-wrap{width:min(86vw,350px)}
+.stage[data-scene="letter"] .globe-wrap,.stage[data-scene="extras"] .globe-wrap,.stage[data-scene="kid"] .globe-wrap{width:118px;margin:0 0 calc(-1 * var(--s2))}
+.stage[data-scene="reveal"] .globe-wrap,.stage[data-scene="kiddone"] .globe-wrap{width:150px;margin:0 0 var(--s2)}
+.stage[data-scene="waiting"] .globe-wrap,.stage[data-scene="shake"] .globe-wrap,.stage[data-scene="kidhello"] .globe-wrap{width:min(86vw,350px)}
 
 .panel{display:none;width:100%;text-align:center}
 .stage[data-scene="loading"] .p-loading,.stage[data-scene="welcome"] .p-welcome,.stage[data-scene="letter"] .p-letter,.stage[data-scene="waiting"] .p-waiting,
-.stage[data-scene="shake"] .p-shake,.stage[data-scene="reveal"] .p-reveal,.stage[data-scene="extras"] .p-extras{display:block;animation:panelIn .7s var(--ease-out) both}
+.stage[data-scene="shake"] .p-shake,.stage[data-scene="reveal"] .p-reveal,.stage[data-scene="extras"] .p-extras,.stage[data-scene="kid"] .p-kid,.stage[data-scene="kiddone"] .p-kiddone,.stage[data-scene="kidhello"] .p-kidhello{display:block;animation:panelIn .7s var(--ease-out) both}
 @keyframes panelIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
 /* ---- type ---- */
@@ -146,7 +146,7 @@ button{font:inherit;color:inherit}
 .deadline{display:inline-flex;align-items:center;gap:8px;margin-top:var(--s4);padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font:500 14.5px/1 var(--f-ui);color:var(--cream)}
 
 /* ---- shake ---- */
-.stage[data-scene="shake"] .globe-wrap.shaking{animation:globeShake 1.1s var(--ease-in-out)}
+.stage[data-scene="shake"] .globe-wrap.shaking,.stage[data-scene="kidhello"] .globe-wrap.shaking{animation:globeShake 1.1s var(--ease-in-out)}
 @keyframes globeShake{0%{transform:none}12%{transform:translateX(-14px) rotate(-7deg)}28%{transform:translateX(12px) rotate(6deg)}44%{transform:translateX(-9px) rotate(-4deg)}60%{transform:translateX(6px) rotate(2.5deg)}78%{transform:translateX(-3px) rotate(-1deg)}100%{transform:none}}
 .hint{font:500 15px/1.4 var(--f-ui);color:var(--muted)}
 
@@ -214,7 +214,7 @@ button{font:inherit;color:inherit}
   .panel{grid-column:2;grid-row:1;text-align:start}
   .names{max-width:420px}
   .lede{margin-inline:0}
-  .p-waiting,.p-shake{text-align:center}
+  .p-waiting,.p-shake,.p-kidhello{text-align:center}
 }
 
 /* =========================================================================
@@ -304,8 +304,8 @@ button{font:inherit;color:inherit}
 .p-waiting .deadline{direction:inherit}
 
 /* shake: idle invitation + drag */
-.stage[data-scene="shake"] .globe-wrap{cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
-.stage[data-scene="shake"] .globe-wrap:not(.shaking):not(.dragging){animation:globeBreathe 4s var(--ease-in-out) infinite}
+.stage[data-scene="shake"] .globe-wrap,.stage[data-scene="kidhello"] .globe-wrap{cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
+.stage[data-scene="shake"] .globe-wrap:not(.shaking):not(.dragging),.stage[data-scene="kidhello"] .globe-wrap:not(.shaking):not(.dragging){animation:globeBreathe 4s var(--ease-in-out) infinite}
 @keyframes globeBreathe{0%,100%{transform:rotate(0)}25%{transform:rotate(1.5deg)}75%{transform:rotate(-1.5deg)}}
 .globe-wrap:focus-visible{outline:3px solid var(--gold-hi);outline-offset:6px;border-radius:24px}
 .lamp{transform-box:fill-box;transform-origin:center}
@@ -318,6 +318,23 @@ button{font:inherit;color:inherit}
 .wishes li[dir=ltr] span{text-align:left}
 .budget bdi{font:inherit}
 .p-reveal .foot-links.links{margin-top:var(--s1)}
+
+/* Nick's wish list page */
+.p-kid .add-wish{display:block;margin:-10px 0 22px;color:var(--lapis);font-weight:650}
+.p-kid .add-wish[hidden]{display:none}
+.p-kid .kid-extras{margin:6px 0 18px;font:500 14.5px/1.5 var(--f-ui);color:var(--ink-soft)}
+.p-kid .kid-extras:lang(fa){line-height:1.9}
+.p-kid .field[hidden]{display:none}
+.p-kiddone{text-align:center}
+.p-kidhello{text-align:center}
+.p-kidhello .kid-name{margin:4px 0 10px;font:500 clamp(48px,14vw,72px)/1 var(--f-display);color:var(--gold-hi);letter-spacing:-.01em}
+.p-kidhello .kid-trip{max-width:420px;margin:0 auto 22px;font:400 17px/1.55 var(--f-ui);color:var(--cream)}
+.p-kidhello .kid-trip:lang(fa){font-family:var(--f-fa);line-height:1.95}
+.p-kidhello .kid-route{display:flex;justify-content:center;align-items:center;gap:8px;margin:0 0 18px;font:600 13px/1 var(--f-ui);letter-spacing:.06em;color:#c9d3ff}
+.p-kidhello .kid-route span{white-space:nowrap}
+.p-kiddone .eyebrow{margin-bottom:8px}
+.p-kiddone .lede{max-width:420px;margin-inline:auto}
+.feast .pick.wish .ic{opacity:.95}
 
 /* "are you sure you're …?" confirm when picking a name */
 .confirm{border:0;padding:0;background:transparent;max-width:none;max-height:none;overflow:visible}
@@ -359,7 +376,7 @@ button{font:inherit;color:inherit}
   .p-loading{text-align:start}
 }
 @media (prefers-reduced-motion:reduce){
-  .stage[data-scene="shake"] .globe-wrap{animation:none!important}
+  .stage[data-scene="shake"] .globe-wrap,.stage[data-scene="kidhello"] .globe-wrap{animation:none!important}
   .p-loading .lede{animation:none!important}
 }
 </style>
@@ -638,6 +655,45 @@ button{font:inherit;color:inherit}
     <div class="foot-links"><button class="link" type="button" data-act="notyou" data-t="notYou">Not you?</button></div>
   </section>
 
+  <!-- ======================= NICK — HELLO + SHAKE ======================= -->
+  <section class="panel p-kidhello" aria-labelledby="kidName">
+    <div class="eyebrow" data-drift="greeting" aria-live="off">Merry Christmas</div>
+    <h2 class="kid-name kid-who" id="kidName" lang="en" dir="ltr" tabindex="-1">Nick</h2>
+    <div class="kid-route" lang="en" dir="ltr" aria-hidden="true"><span>🇩🇪 Germany</span><span>✈️</span><span>🇦🇺 Sydney</span></div>
+    <p class="kid-trip" data-drift="kidTrip" aria-live="off">You’re flying all the way to Sydney, where Christmas is in summer!</p>
+    <h3 class="h2" data-drift="kidShake" aria-live="off">Shake the snow globe to open your wish list</h3>
+    <p class="hint" data-drift="shakeHint" aria-live="off">Tap it, drag it, or give your phone a little shake.</p>
+    <div style="margin-top:20px"><button class="btn btn-gold" type="button" data-act="shake">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M4.5 6.5l15 11M19.5 6.5l-15 11"/></svg>
+      <span data-t="shakeBtn">Shake</span></button></div>
+  </section>
+
+  <!-- ======================= NICK — WISH LIST ONLY (no draw) ======================= -->
+  <section class="panel p-kid" aria-labelledby="kidDear">
+    <form class="letter" id="kidLetter" novalidate>
+      <h2 class="dear" id="kidDear" data-t="dear" tabindex="-1">Dear North Pole,</h2>
+      <p class="lede" data-drift="kidLede" aria-live="off">Write down the things you’d love for Christmas.</p>
+      <div class="field"><label for="kw1" data-t="wishN1">Wish 1</label><textarea rows="1" id="kw1" name="kw1" maxlength="80" data-max="200" data-tp="kidPh" placeholder="Something you’d love…" autocomplete="off" lang="" enterkeyhint="next" data-next="#kw2" aria-describedby="kwerr"></textarea><span class="count" aria-hidden="true">0/80</span><div class="err" id="kwerr" data-t="needOne">Write at least one wish</div></div>
+      <div class="field"><label for="kw2" data-t="wishN2">Wish 2</label><textarea rows="1" id="kw2" name="kw2" maxlength="80" data-max="200" data-tp="kidPh" placeholder="Something you’d love…" autocomplete="off" lang="" enterkeyhint="next" data-next="#kw3"></textarea><span class="count" aria-hidden="true">0/80</span></div>
+      <div class="field" hidden><label for="kw3" data-t="wishN3">Wish 3</label><textarea rows="1" id="kw3" name="kw3" maxlength="80" data-max="200" data-tp="kidPh" placeholder="Something you’d love…" autocomplete="off" lang="" enterkeyhint="next" data-next="#kw4"></textarea><span class="count" aria-hidden="true">0/80</span></div>
+      <div class="field" hidden><label for="kw4" data-t="wishN4">Wish 4</label><textarea rows="1" id="kw4" name="kw4" maxlength="80" data-max="200" data-tp="kidPh" placeholder="Something you’d love…" autocomplete="off" lang="" enterkeyhint="next" data-next="#kw5"></textarea><span class="count" aria-hidden="true">0/80</span></div>
+      <div class="field" hidden><label for="kw5" data-t="wishN5">Wish 5</label><textarea rows="1" id="kw5" name="kw5" maxlength="80" data-max="200" data-tp="kidPh" placeholder="Something you’d love…" autocomplete="off" lang="" enterkeyhint="next" data-next="#kmeal"></textarea><span class="count" aria-hidden="true">0/80</span></div>
+      <button class="link add-wish" type="button" id="addWish" data-t="addWish">+ Add another wish</button>
+      <p class="kid-extras" data-t="kidExtras">And for Christmas Day — everyone will see these:</p>
+      <div class="field"><label for="kmeal" data-t="meal">A meal or treat</label><textarea rows="1" id="kmeal" name="kmeal" maxlength="80" data-max="200" data-tp="phMeal" placeholder="Something delicious…" autocomplete="off" lang="" enterkeyhint="next" data-next="#kmovie"></textarea><span class="count" aria-hidden="true">0/80</span></div>
+      <div class="field"><label for="kmovie" data-t="movie">A movie to watch</label><textarea rows="1" id="kmovie" name="kmovie" maxlength="80" data-max="200" data-tp="phMovie" placeholder="A Christmas classic…" autocomplete="off" lang="" enterkeyhint="next" data-next="#kgames"></textarea><span class="count" aria-hidden="true">0/80</span></div>
+      <div class="field"><label for="kgames" data-t="games">Games you’d like to play</label><textarea rows="1" id="kgames" name="kgames" maxlength="80" data-max="200" data-tp="phGames" placeholder="Board games, card games, video games…" autocomplete="off" lang="" enterkeyhint="send"></textarea><span class="count" aria-hidden="true">0/80</span></div>
+      <div class="signoff"><span data-t="signoff">Love,</span> <bdi class="kid-who" lang="en"></bdi></div>
+      <button class="btn btn-primary block" id="kidSend" type="submit"><span id="kidSendLabel" data-t="send">Seal &amp; send</span></button>
+    </form>
+  </section>
+  <section class="panel p-kiddone" aria-labelledby="kidDoneT">
+    <h2 class="eyebrow" id="kidDoneT" data-drift="kidDoneTitle" tabindex="-1">Your letter reached the North Pole!</h2>
+    <p class="lede" data-drift="kidDoneLede" aria-live="off">Everyone can see your wishes below.</p>
+    <div class="foot-links"><button class="link" type="button" data-act="kidedit" data-t="edit">Edit my letter</button></div>
+    <section class="feast" hidden aria-labelledby="feastK"><h3 class="eyebrow" id="feastK" data-t="feastTitle">Christmas Day</h3><ul></ul></section>
+  </section>
+
   <!-- ======================= SCENE 2b — CHRISTMAS DAY EXTRAS (optional) ======================= -->
   <section class="panel p-extras" aria-labelledby="extrasTitle">
     <form class="letter extras" id="extras" novalidate>
@@ -775,6 +831,13 @@ const PEOPLE = [
   { name: 'Khasha',   langs: ['fa', 'de', 'en'], eur: true },
 ];
 /*PEOPLE:END*/
+// Kids: not in the draw — they write a wish list (plus meal, movie and games) that everyone can see.
+// Each kid has their own link: nick.html (or ?kid=Nick).
+const KIDS = [
+  { name: 'Nick', langs: ['en', 'de'] },
+];
+const KID_LIST_MAX = 5;
+const KID = (() => { const q = new URLSearchParams(location.search).get('kid'); return KIDS.find(k => k.name.toLowerCase() === String(q || '').toLowerCase()) || null; })();
 
 /* The draw. Written by draw.mjs — obfuscated on purpose. Do not edit by hand. */
 /*DRAW:BEGIN*/const DRAW = "GKGeSVYnKlGcqawrRo1/m04gwLWEDoqlNNq8Bz9EQj7wyN8JfK8x/ipB4pmmQOvCXMz7IXQdCBv5x8UJaq81/iBJ4o+mQOPGXM7yKCUFBnPVyMIJfK808y9TqNSmIqjrUcX/a2wFZDD7wcFOLq9TuQVIocbsb6ifFuj/J3Ra";/*DRAW:END*/
@@ -848,6 +911,34 @@ const TEXT = {
   sureYes:     { en:'Yes, that’s me', de:'Ja, das bin ich', fa:'بله، خودم هستم', fr:'Oui, c’est moi' },
   sureNo:      { en:'Oops, no', de:'Hoppla, nein', fa:'اوه، نه', fr:'Oups, non' },
   feastTitle:  { en:'Christmas Day', de:'Weihnachtstag', fa:'روز کریسمس', fr:'Le jour de Noël' },
+  kidTrip:     { en:'This year Christmas is upside down! You’re flying from Germany all the way to Sydney, where it’s summer — beaches, sunshine, koalas and kangaroos, and Christmas lunch outside in the sun.',
+                 de:'Dieses Jahr steht Weihnachten kopf! Du fliegst von Deutschland bis nach Sydney, und dort ist Sommer – Strand, Sonne, Koalas und Kängurus und Weihnachtsessen draußen in der Sonne.',
+                 fa:'امسال کریسمس وارونه است! از آلمان تا سیدنی پرواز می‌کنی، جایی که الان تابستان است — ساحل، آفتاب، کوالا و کانگورو، و ناهار کریسمس زیر آفتاب.',
+                 fr:'Cette année, Noël est à l’envers'+NB+'! Tu t’envoles d’Allemagne jusqu’à Sydney, où c’est l’été — plages, soleil, koalas et kangourous, et le repas de Noël dehors au soleil.' },
+  kidShake:    { en:'Shake the snow globe to open your wish list', de:'Schüttle die Schneekugel, um deine Wunschliste zu öffnen',
+                 fa:'گوی برفی را تکان بده تا فهرست آرزوهایت باز شود', fr:'Secoue la boule à neige pour ouvrir ta liste de souhaits' },
+  kidLede:     { en:'Write down the things you’d love for Christmas — as many as you like, up to five.',
+                 de:'Schreib auf, was du dir zu Weihnachten wünschst – so viel du magst, bis zu fünf Dinge.',
+                 fa:'چیزهایی را که برای کریسمس دوست داری بنویس — هر چند تا که بخواهی، تا پنج تا.',
+                 fr:'Écris ce qui te ferait plaisir pour Noël — autant que tu veux, jusqu’à cinq.' },
+  wishN1:      { en:'Wish 1', de:'Wunsch 1', fa:'آرزوی ۱', fr:'Souhait 1' },
+  wishN2:      { en:'Wish 2', de:'Wunsch 2', fa:'آرزوی ۲', fr:'Souhait 2' },
+  wishN3:      { en:'Wish 3', de:'Wunsch 3', fa:'آرزوی ۳', fr:'Souhait 3' },
+  wishN4:      { en:'Wish 4', de:'Wunsch 4', fa:'آرزوی ۴', fr:'Souhait 4' },
+  wishN5:      { en:'Wish 5', de:'Wunsch 5', fa:'آرزوی ۵', fr:'Souhait 5' },
+  kidPh:       { en:'Something you’d love…', de:'Etwas, das du toll fändest…', fa:'چیزی که دوستش داری…', fr:'Quelque chose qui te plairait…' },
+  addWish:     { en:'+ Add another wish', de:'+ Noch ein Wunsch', fa:'+ یک آرزوی دیگر', fr:'+ Ajouter un souhait' },
+  needOne:     { en:'Write at least one wish', de:'Schreib mindestens einen Wunsch', fa:'دست‌کم یک آرزو بنویس', fr:'Écris au moins un souhait' },
+  kidExtras:   { en:'And for Christmas Day — everyone will see these:', de:'Und für den Weihnachtstag – das sehen alle:',
+                 fa:'و برای روز کریسمس — همه این‌ها را می‌بینند:', fr:'Et pour le jour de Noël — tout le monde verra ça'+NB+':' },
+  games:       { en:'Games you’d like to play', de:'Spiele, die du spielen möchtest', fa:'بازی‌هایی که دوست داری بازی کنیم', fr:'Des jeux auxquels tu aimerais jouer' },
+  phGames:     { en:'Board games, card games, video games…', de:'Brettspiele, Kartenspiele, Videospiele…', fa:'بازی رومیزی، کارتی، ویدیویی…', fr:'Jeux de société, de cartes, vidéo…' },
+  wishSr:      { en:'Wish', de:'Wunsch', fa:'آرزو', fr:'Souhait' },
+  kidDoneTitle:{ en:'Your letter reached the North Pole!', de:'Dein Brief ist am Nordpol angekommen!', fa:'نامه‌ات به قطب شمال رسید!', fr:'Ta lettre est arrivée au pôle Nord'+NB+'!' },
+  kidDoneLede: { en:'Everyone can see your wishes, meal, movie and games below. You can change your letter any time.',
+                 de:'Alle können deine Wünsche, dein Essen, deinen Film und deine Spiele unten sehen. Du kannst deinen Brief jederzeit ändern.',
+                 fa:'همه می‌توانند آرزوها، غذا، فیلم و بازی‌هایت را در پایین ببینند. هر وقت خواستی می‌توانی نامه‌ات را عوض کنی.',
+                 fr:'Tout le monde peut voir tes souhaits, ton plat, ton film et tes jeux ci-dessous. Tu peux modifier ta lettre quand tu veux.' },
 };
 const GREET_SEQ = ['en', 'de', 'fa', 'fr'];
 const LOCALE = { en:'en-AU', de:'de-DE', fa:'fa-IR-u-ca-gregory', fr:'fr-FR' };
@@ -882,12 +973,14 @@ const DEMO = !SHEET_URL;
 let me = personOf(store.get(K_ME)) ? store.get(K_ME) : null;
 let letters = {};            // name -> { wish1, wish2, meal, movie }
 let lettersLoaded = false;
+let kids = {};               // kid name -> { list:[...], meal, movie, games }  (wish lists, no draw)
+let sheetKids = DEMO;        // does the sheet script support kids' wish lists?
 let scene = 'loading';
 const deadlineMs = Date.parse(DEADLINE);
 const pastDeadline = () => Date.now() > deadlineMs;
 const letterCount = () => PEOPLE.filter(p => letters[p.name]).length;
 const unlocked = () => letterCount() >= TOTAL || pastDeadline();
-const homeLang = () => me ? personOf(me).langs[0] : 'en';
+const homeLang = () => KID ? KID.langs[0] : me ? personOf(me).langs[0] : 'en';
 
 /* =========================================================================
    BACKDROP STARS
@@ -1035,7 +1128,7 @@ function snap(el, text, lang){
 
 let driftIdx = 0, driftTimer = 0;
 const IDLE_MS = 8000, DRIFT_MS = 3000;
-function driftSeq(){ return scene === 'welcome' ? GREET_SEQ : (me ? personOf(me).langs : ['en']); }
+function driftSeq(){ return KID ? KID.langs : scene === 'welcome' ? GREET_SEQ : (me ? personOf(me).langs : ['en']); }
 function driftTargets(){
   if (scene === 'welcome') return [$('#hello')];
   const panel = $('.p-' + scene); return panel ? [...panel.querySelectorAll('[data-drift]')] : [];
@@ -1080,6 +1173,7 @@ function applyLang(){
   $('#deadlineText').textContent = t('deadline', L, {date: deadlineDate(L)});
   $('#toastRetry').textContent = t('retry', L);
   $('.who').textContent = me || '';
+  $$('.kid-who').forEach(el => { el.textContent = KID ? KID.name : ''; });
   const bt = budgetText(); $('#budget').textContent = bt; $$('.budget-amt').forEach(el => { el.textContent = bt; });
   updateCounter(letterCount(), false);
 }
@@ -1150,19 +1244,39 @@ function normalize(list){
   });
   return out;
 }
+function normalizeKids(list){
+  const out = {};
+  (Array.isArray(list) ? list : []).forEach(k => {
+    const kid = k && KIDS.find(x => x.name === k.name); if (!kid) return;
+    const items = (Array.isArray(k.list) ? k.list : []).map(clean).filter(Boolean).slice(0, KID_LIST_MAX);
+    if (items.length) out[kid.name] = { list: items, meal: clean(k.meal), movie: clean(k.movie), games: clean(k.games) };
+  });
+  return out;
+}
+const K_DEMO_KIDS = 'ss26:demoKids';
+function demoKids(){ try { return JSON.parse(store.get(K_DEMO_KIDS) || '{}') || {}; } catch { return {}; } }
+async function saveKid(name, data){
+  if (DEMO){ const all = demoKids(); all[name] = { ...data, updated: new Date().toISOString() }; store.set(K_DEMO_KIDS, JSON.stringify(all)); await sleep(250); return; }
+  const j = await withTimeout(async signal => {
+    const r = await fetch(SHEET_URL, { method:'POST', body: JSON.stringify({ action:'kid', name, ...data }), headers:{ 'Content-Type':'text/plain;charset=utf-8' }, signal });
+    if (!r.ok) throw new Error('HTTP ' + r.status); return r.json();
+  });
+  if (!j || !j.ok || !j.kid) throw new Error((j && j.error) || 'Sheet script is out of date (no kids support)');
+}
 function demoAll(){ try { return JSON.parse(store.get(K_DEMO) || '{}') || {}; } catch { return {}; } }
 async function withTimeout(promiseFn, ms = 15000){
   const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), ms);
   try { return await promiseFn(ctl.signal); } finally { clearTimeout(tm); }
 }
 async function fetchLetters(){
-  if (DEMO){ applyWishLimit(); applyLinkSupport(); applyPhotoSupport(); const all = demoAll(); return normalize(Object.keys(all).map(name => ({ name, ...all[name] }))); }
+  if (DEMO){ applyWishLimit(); applyLinkSupport(); applyPhotoSupport(); kids = normalizeKids(Object.keys(demoKids()).map(name => ({ name, ...demoKids()[name] }))); const all = demoAll(); return normalize(Object.keys(all).map(name => ({ name, ...all[name] }))); }
   const url = SHEET_URL + (SHEET_URL.includes('?') ? '&' : '?') + 't=' + Date.now();
   const j = await withTimeout(async signal => { const r = await fetch(url, { cache:'no-store', signal }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
   if (!j || !j.ok) throw new Error('Bad reply');
   sheetMax = Number(j.max) > 80 ? Number(j.max) : 80; applyWishLimit();
   sheetLinks = j.links === true; applyLinkSupport();
   sheetPhotos = j.photos === true; applyPhotoSupport();
+  sheetKids = Array.isArray(j.kids); kids = normalizeKids(j.kids);
   return normalize(j.letters);
 }
 // extras = { meal, movie } only when saving the Christmas Day card; links = { link1, link2 } only from the letter.
@@ -1255,7 +1369,8 @@ function go(next, { back = false } = {}){
   if (next === 'reveal'){ arc.setAttribute('d', arcD()); arc.style.strokeDashoffset = 0; svg.classList.add('show-labels'); }
 
   // the globe becomes a button only while it is waiting to be shaken
-  if (next === 'shake'){
+  if (next === 'kidhello'){ globeWrap.setAttribute('role', 'button'); globeWrap.tabIndex = 0; globeWrap.setAttribute('aria-label', t('kidShake', homeLang())); }
+  else if (next === 'shake'){
     globeWrap.setAttribute('role', 'button'); globeWrap.tabIndex = 0;
     globeWrap.setAttribute('aria-label', t('shakeTitle', homeLang()));
     const late = letterCount() < TOTAL;
@@ -1268,7 +1383,7 @@ function go(next, { back = false } = {}){
 
   scrollTo({ top: 0 });
   driftIdx = 0; scheduleDrift();
-  const focusEl = { loading:'.p-loading .lede', welcome:'#hello', letter:'#dear', extras:'#extrasTitle', waiting:'#waitTop', shake:'#shakeTitle', reveal:'#rcpt' }[next];
+  const focusEl = { kidhello:'#kidName', kid:'#kidDear', kiddone:'#kidDoneT', loading:'.p-loading .lede', welcome:'#hello', letter:'#dear', extras:'#extrasTitle', waiting:'#waitTop', shake:'#shakeTitle', reveal:'#rcpt' }[next];
   if (focusEl && document.activeElement && document.activeElement !== document.body) $(focusEl)?.focus({ preventScroll:true });
 }
 function routeFor(){
@@ -1286,7 +1401,8 @@ function enter(next, opts){
   if (next === 'letter') prefillLetter();
   if (next === 'extras') prefillExtras();
   go(next, opts);
-  if (next === 'letter' || next === 'extras') requestAnimationFrame(() => FIELDS.forEach(fit));   // size to saved text once visible
+  if (next === 'kid') prefillKid();
+  if (next === 'letter' || next === 'extras' || next === 'kid') requestAnimationFrame(() => FIELDS.forEach(fit));   // size to saved text once visible
   if (next === 'reveal'){ fillReveal(); showCardNow(); }
 }
 
@@ -1361,7 +1477,7 @@ function syncDir(i){
 // Grow the box to fit the whole wish (fallback where CSS field-sizing isn't supported).
 function fit(i){ i.style.height = 'auto'; i.style.height = (i.scrollHeight + (i.offsetHeight - i.clientHeight)) + 'px'; }
 function refreshField(i){ syncDir(i); countChars(i); fit(i); }
-const meal = $('#meal'), movie = $('#movie'), link1 = $('#link1'), link2 = $('#link2'), FIELDS = [w1, link1, w2, link2, meal, movie];
+const meal = $('#meal'), movie = $('#movie'), link1 = $('#link1'), link2 = $('#link2'), KID_FIELDS = ['#kw1','#kw2','#kw3','#kw4','#kw5','#kmeal','#kmovie','#kgames'].map(s => $(s)), FIELDS = [w1, link1, w2, link2, meal, movie, ...KID_FIELDS];
 FIELDS.forEach(i => {
   i.addEventListener('input', () => {
     if (/[\r\n]/.test(i.value)){ const p = i.selectionStart; i.value = i.value.replace(/\r?\n|\r/g, ' '); i.setSelectionRange(p, p); }  // pasted line breaks → spaces
@@ -1444,6 +1560,50 @@ $('#letter').addEventListener('submit', async e => {
   setTimeout(() => meal.focus({ preventScroll:true }), RM ? 0 : 700);
 });
 
+/* ---------- Nick's wish list (kids: no draw) ---------- */
+const kidWishes = KID_FIELDS.slice(0, KID_LIST_MAX);
+function showKidSlots(n){
+  kidWishes.forEach((f, i) => { f.closest('.field').hidden = i >= n; });
+  $('#addWish').hidden = n >= KID_LIST_MAX;
+}
+function prefillKid(){
+  const k = (KID && kids[KID.name]) || { list: [] };
+  kidWishes.forEach((f, i) => { f.value = k.list[i] || ''; });
+  $('#kmeal').value = k.meal || ''; $('#kmovie').value = k.movie || ''; $('#kgames').value = k.games || '';
+  showKidSlots(Math.max(2, k.list.length));
+  KID_FIELDS.forEach(i => { i.removeAttribute('dir'); refreshField(i); });
+  $('#kw1').closest('.field').classList.remove('invalid');
+}
+$('#addWish').addEventListener('click', () => {
+  const shown = kidWishes.filter(f => !f.closest('.field').hidden).length;
+  showKidSlots(Math.min(KID_LIST_MAX, shown + 1));
+  const f = kidWishes[shown]; if (f){ refreshField(f); f.focus(); }
+});
+let sendingKid = false;
+$('#kidLetter').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (sendingKid || !KID) return;
+  const list = kidWishes.map(f => clean(f.value)).filter(Boolean);
+  const f1 = $('#kw1').closest('.field');
+  if (!list.length){ f1.classList.add('invalid'); $('#kw1').setAttribute('aria-invalid', 'true'); $('#kw1').focus(); return; }
+  f1.classList.remove('invalid'); $('#kw1').removeAttribute('aria-invalid');
+  const data = { list, meal: clean($('#kmeal').value), movie: clean($('#kmovie').value), games: clean($('#kgames').value) };
+  sendingKid = true;
+  const btn = $('#kidSend'), label = $('#kidSendLabel');
+  btn.disabled = true; label.textContent = t('sending', homeLang());
+  try { await saveKid(KID.name, data); }
+  catch (err) {
+    sendingKid = false; btn.disabled = false; label.textContent = t('send', homeLang());
+    showToast(() => $('#kidLetter').requestSubmit());
+    return;
+  }
+  hideToast();
+  kids[KID.name] = { ...data };
+  await playEnvelope($('#kidLetter'));
+  sendingKid = false; btn.disabled = false; label.textContent = t('send', homeLang());
+  enter('kiddone');
+});
+
 /* ---------- Christmas Day extras (optional meal + movie) ---------- */
 let extrasThen = 'route', savingExtras = false;
 function prefillExtras(){
@@ -1482,9 +1642,10 @@ $('#extras').addEventListener('submit', async e => {
 function textDir(s){ const ch = String(s).match(STRONG_CH); return ch && RTL_CH.test(ch[0]) ? 'rtl' : 'ltr'; }
 function renderFeast(){
   const picks = PEOPLE.map(p => [p.name, letters[p.name]]).filter(([, l]) => l && (l.meal || l.movie));
+  const kidPicks = KIDS.map(k => [k.name, kids[k.name]]).filter(([, k]) => k);
   const L = homeLang();
   $$('.feast').forEach(box => {
-    box.hidden = !picks.length;
+    box.hidden = !picks.length && !kidPicks.length;
     const ul = box.querySelector('ul'); ul.innerHTML = '';
     picks.forEach(([name, l]) => {
       const li = document.createElement('li');
@@ -1498,13 +1659,26 @@ function renderFeast(){
       });
       ul.appendChild(li);
     });
+    // kids: their whole wish list, then meal, movie and games
+    kidPicks.forEach(([name, k]) => {
+      const li = document.createElement('li');
+      const who = document.createElement('div'); who.className = 'who'; who.lang = 'en'; who.dir = 'ltr'; who.textContent = name; li.appendChild(who);
+      [...k.list.map(w => ['🎁', 'wishSr', w, 'wish']), ['🍽️', 'meal', k.meal], ['🎬', 'movie', k.movie], ['🎲', 'games', k.games]].filter(([, , v]) => v).forEach(([ic, key, v, cls]) => {
+        const row = document.createElement('div'); row.className = 'pick' + (cls ? ' ' + cls : ''); row.dir = textDir(v);
+        const i = document.createElement('span'); i.className = 'ic'; i.textContent = ic; i.setAttribute('aria-hidden', 'true');
+        const sr = document.createElement('span'); sr.className = 'sr'; sr.lang = L; sr.textContent = t(key, L) + ': ';
+        const b = document.createElement('bdi'); linkify(b, v);
+        row.append(i, sr, b); li.appendChild(row);
+      });
+      ul.appendChild(li);
+    });
   });
 }
 
 /* ---------- envelope flight ---------- */
-function playEnvelope(){
+function playEnvelope(letter = $('#letter')){
   return new Promise(resolve => {
-    const env = $('#envelope'), letter = $('#letter');
+    const env = $('#envelope');
     const arrive = () => { svg.animate([{filter:'brightness(1)'},{filter:'brightness(1.5) drop-shadow(0 0 24px rgba(234,198,126,.8))'},{filter:'brightness(1)'}],{duration:900}); updateCounter(letterCount(), true); };
     if (RM){ letter.animate([{opacity:1},{opacity:.4}],{duration:200,fill:'forwards'}); arrive(); setTimeout(resolve, 700); return; }
     const gr = svg.getBoundingClientRect(), er = env.getBoundingClientRect();
@@ -1564,8 +1738,16 @@ function drawArc(done){
   (function run(t){ const k=Math.min(1,Math.max(0,(t-t0)/2600)), e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2, p=arc.getPointAtLength(e*L);
     spark.setAttribute('cx',p.x); spark.setAttribute('cy',p.y); spark.setAttribute('opacity', k<1?1:0); if(k<1) requestAnimationFrame(run); else setTimeout(done, 300); })(t0);
 }
+const canShake = () => scene === 'shake' || scene === 'kidhello';
 async function doShake(){
-  if (scene !== 'shake' || shaking) return;
+  if (!canShake() || shaking) return;
+  if (scene === 'kidhello'){                        // Nick: the shake opens his wish list (or his sent letter)
+    shaking = true; globeWrap.classList.remove('dragging'); globeWrap.style.transform = '';
+    await playShake();
+    shaking = false;
+    enter(kids[KID.name] ? 'kiddone' : 'kid');
+    return;
+  }
   shaking = true; globeWrap.classList.remove('dragging'); globeWrap.style.transform = '';
   const fresh = loadLetters(true);                 // get the latest wishes while the snow swirls
   await playShake();
@@ -1575,11 +1757,11 @@ async function doShake(){
   go('reveal'); fillReveal(); playUntie();
 }
 $$('[data-act="shake"]').forEach(b => b.addEventListener('click', () => { askMotion(); doShake(); }));
-globeWrap.addEventListener('click', () => { if (scene === 'shake') doShake(); });
-globeWrap.addEventListener('keydown', e => { if (scene === 'shake' && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); doShake(); } });
+globeWrap.addEventListener('click', () => { if (canShake()) doShake(); });
+globeWrap.addEventListener('keydown', e => { if (canShake() && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); doShake(); } });
 // drag the globe: rotate with the pointer, shake once it has moved far enough
 let drag = null;
-globeWrap.addEventListener('pointerdown', e => { if (scene !== 'shake' || shaking) return; drag = { x: e.clientX, id: e.pointerId }; });
+globeWrap.addEventListener('pointerdown', e => { if (!canShake() || shaking) return; drag = { x: e.clientX, id: e.pointerId }; });
 globeWrap.addEventListener('pointermove', e => {
   if (!drag || e.pointerId !== drag.id) return;
   const dx = e.clientX - drag.x; if (Math.abs(dx) < 4) return;
@@ -1596,7 +1778,7 @@ function askMotion(){
   motionAsked = true; DeviceMotionEvent.requestPermission().catch(() => {});
 }
 addEventListener('devicemotion', e => {
-  if (scene !== 'shake' || shaking) return;
+  if (!canShake() || shaking) return;
   const a = e.acceleration, g = e.accelerationIncludingGravity;
   const mag = a && a.x != null ? Math.hypot(a.x, a.y, a.z) : g && g.x != null ? Math.abs(Math.hypot(g.x, g.y, g.z) - 9.81) : 0;
   if (mag > 15) doShake();
@@ -1693,6 +1875,9 @@ document.addEventListener('click', e => {
     setTimeout(() => meal.focus({ preventScroll:true }), RM ? 0 : 700);
   } else if (act === 'skip'){
     leaveExtras();
+  } else if (act === 'kidedit'){
+    enter('kid');
+    setTimeout(() => $('#kw1').focus({ preventScroll:true }), RM ? 0 : 700);
   } else if (act === 'replay'){
     go('shake'); doShake();
   }
@@ -1705,6 +1890,11 @@ document.addEventListener('click', e => {
   if (DEMO) $('#demoBadge').hidden = false;
   buildNames();
   if (!RM){ globeWrap.classList.add('enter'); setTimeout(() => globeWrap.classList.remove('enter'), 1000); }
+  if (KID){
+    document.title = 'Christmas 2026 · ' + KID.name;
+    const kidRoute = async () => { go('loading'); if (await loadLetters()) enter('kidhello'); else toastRetry = kidRoute; };
+    kidRoute(); return;
+  }
   if (!me){ go('welcome'); loadLetters(true); return; }
   loadThenRoute();
 })();

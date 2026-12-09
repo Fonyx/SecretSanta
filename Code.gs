@@ -4,7 +4,7 @@
  * Paste this into Extensions → Apps Script of your Google Sheet, then
  * Deploy → New deployment → Web app → Execute as: Me, Who has access: Anyone.
  *
- * Sheet tab "Wishes", columns: name | wish1 | wish2 | updated | meal | movie | link1 | link2 | photo1 | photo2
+ * Sheet tab "Wishes", columns: name | wish1 | wish2 | updated | meal | movie | link1 | link2 | photo1 | photo2 | games | list
  * (created automatically). Columns E onwards were added later, AFTER `updated`, so columns A–D never move.
  * photo1/photo2 hold a small JPEG as a data URL (data:image/jpeg;base64,…), at most PHOTO_MAX characters.
  *
@@ -20,10 +20,19 @@
  *                         present in the body, so a page that doesn't send them can never blank them.
  *                         photoN: '' removes the photo; an invalid photo rejects the whole save (nothing written).
  *
+ * Kids (not in the Secret Santa draw — just a wish list for everyone to see):
+ *   GET  <url>            → also includes  kids:[{name, list:[...], meal, movie, games}]
+ *   POST <url>  body = JSON text {action:'kid', name, list:[up to 5 wishes], meal, movie, games}
+ *                         → { ok:true, kid:true }   (insert or update by name; at least one wish)
+ *   A kid's row uses name, updated, meal, movie, games and list (one wish per line); wish1/wish2 stay
+ *   empty, so kids never count as Secret Santa letters.
+ *
  * Wishes are not secret. The draw is NOT stored here — it lives (obfuscated) in index.html.
  */
 
 var PEOPLE = ['Nicholas', 'Naghmeh', 'Jeni', 'Ian', 'Neda', 'Khasha'];
+var KIDS = ['Nick'];        // wish list only — not in the draw
+var KID_LIST_MAX = 5;
 var SHEET_NAME = 'Wishes';
 var MAX_LEN = 200;   // the page reads this from GET (`max`) and never allows longer wishes than the sheet stores
 var LINK_MAX = 500;  // links only: http(s) web addresses, anything else is stored as blank
@@ -33,7 +42,7 @@ function doGet(e) {
   var out;
   var who = e && e.parameter && e.parameter.photos;
   try {
-    out = who ? readPhotos_(who) : { ok: true, max: MAX_LEN, links: true, photos: true, letters: readLetters_() };
+    out = who ? readPhotos_(who) : { ok: true, max: MAX_LEN, links: true, photos: true, letters: readLetters_(), kids: readKids_() };
   } catch (err) {
     out = { ok: false, error: 'read failed' };
   }
@@ -49,6 +58,7 @@ function doPost(e) {
     return respond_({ ok: false, error: 'bad json' });
   }
   if (!data || typeof data !== 'object') return respond_({ ok: false, error: 'bad json' });
+  if (data.action === 'kid') return saveKid_(data);
 
   var name = canonicalName_(data.name);
   if (!name) return respond_({ ok: false, error: 'unknown name' });
@@ -94,6 +104,72 @@ function doPost(e) {
   return respond_({ ok: true, extras: true, links: true, photos: true, max: MAX_LEN });
 }
 
+/* ---------- kids: a wish list, meal, movie and games (no draw) ---------- */
+
+function saveKid_(data) {
+  var name = canonicalKid_(data.name);
+  if (!name) return respond_({ ok: false, error: 'unknown name' });
+  var raw = Object.prototype.toString.call(data.list) === '[object Array]' ? data.list : [];
+  var list = [];
+  for (var i = 0; i < raw.length && list.length < KID_LIST_MAX; i++) {
+    var w = clean_(raw[i]);
+    if (w) list.push(w);
+  }
+  if (!list.length) return respond_({ ok: false, error: 'one wish please' });
+
+  var lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(15000);
+  } catch (err) {
+    return respond_({ ok: false, error: 'busy, try again' });
+  }
+  try {
+    var sheet = sheet_();
+    var last = sheet.getLastRow();
+    var row = -1;
+    if (last >= 2) {
+      var names = sheet.getRange(2, 1, last - 1, 1).getValues();
+      for (var j = 0; j < names.length; j++) {
+        if (String(names[j][0]).trim().toLowerCase() === name.toLowerCase()) { row = j + 2; break; }
+      }
+    }
+    if (row < 0) row = last + 1;
+    sheet.getRange(row, 1).setNumberFormat('@').setValue(name);
+    sheet.getRange(row, 4).setValue(new Date());
+    sheet.getRange(row, 5, 1, 2).setNumberFormat('@').setValues([[clean_(data.meal), clean_(data.movie)]]);
+    sheet.getRange(row, 11, 1, 2).setNumberFormat('@').setValues([[clean_(data.games), list.join('\n')]]);
+    SpreadsheetApp.flush();
+  } finally {
+    lock.releaseLock();
+  }
+  return respond_({ ok: true, kid: true, max: MAX_LEN });
+}
+
+function readKids_() {
+  var sh = sheet_();
+  var last = sh.getLastRow();
+  if (last < 2) return [];
+  var rows = sh.getRange(2, 1, last - 1, 12).getValues();
+  var seen = {}, out = [];
+  for (var i = 0; i < rows.length; i++) {
+    var name = canonicalKid_(rows[i][0]);
+    if (!name || seen[name]) continue;
+    var list = String(rows[i][11] == null ? '' : rows[i][11]).split('\n');
+    var clean = [];
+    for (var k = 0; k < list.length && clean.length < KID_LIST_MAX; k++) { var w = clean_(list[k]); if (w) clean.push(w); }
+    if (!clean.length) continue;
+    seen[name] = true;
+    out.push({ name: name, list: clean, meal: clean_(rows[i][4]), movie: clean_(rows[i][5]), games: clean_(rows[i][10]) });
+  }
+  return out;
+}
+
+function canonicalKid_(n) {
+  var s = String(n == null ? '' : n).trim().toLowerCase();
+  for (var i = 0; i < KIDS.length; i++) if (KIDS[i].toLowerCase() === s) return KIDS[i];
+  return null;
+}
+
 /* ---------- helpers ---------- */
 
 function sheet_() {
@@ -108,6 +184,7 @@ function sheet_() {
   if (!sh.getRange(1, 5).getValue()) sh.getRange(1, 5, 1, 2).setValues([['meal', 'movie']]).setFontWeight('bold');
   if (!sh.getRange(1, 7).getValue()) sh.getRange(1, 7, 1, 2).setValues([['link1', 'link2']]).setFontWeight('bold');
   if (!sh.getRange(1, 9).getValue()) sh.getRange(1, 9, 1, 2).setValues([['photo1', 'photo2']]).setFontWeight('bold');
+  if (!sh.getRange(1, 11).getValue()) sh.getRange(1, 11, 1, 2).setValues([['games', 'list']]).setFontWeight('bold');
   return sh;
 }
 

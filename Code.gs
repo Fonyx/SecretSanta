@@ -31,7 +31,7 @@
  */
 
 var PEOPLE = ['Nicholas', 'Naghmeh', 'Jeni', 'Ian', 'Neda', 'Khasha'];
-var KIDS = ['Nick'];        // wish list only — not in the draw
+var KIDS = ['Nick', 'Sasha', 'Lyra'];        // wish list only — not in the draw
 var KID_LIST_MAX = 5;
 var SHEET_NAME = 'Wishes';
 var MAX_LEN = 200;   // the page reads this from GET (`max`) and never allows longer wishes than the sheet stores

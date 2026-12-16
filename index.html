@@ -199,6 +199,12 @@ button{font:inherit;color:inherit}
 @keyframes mistSpin{to{transform:rotate(360deg)}}
 .pt-label{font:600 9px/1 var(--f-ui);letter-spacing:.06em;fill:#fff;paint-order:stroke;stroke:rgba(6,10,28,.85);stroke-width:2.6px;opacity:0;transition:opacity .6s}
 .show-labels .pt-label{opacity:1}
+/* Sydney kids: only Sydney on the globe, highlighted after the shake */
+.local-syd #pt-teh,.local-syd #pt-ger,.local-syd #arcPath,.local-syd #spark{display:none}
+.local-syd.syd-hi #pt-syd circle:first-child{transform-box:fill-box;transform-origin:center;animation:sydPulse 1.5s ease-in-out infinite}
+.local-syd.syd-hi #pt-syd .pt-label{opacity:1;font-size:10.5px}
+@keyframes sydPulse{0%,100%{transform:scale(1);opacity:.35}50%{transform:scale(2.4);opacity:.6}}
+@media (prefers-reduced-motion: reduce){.local-syd.syd-hi #pt-syd circle:first-child{animation:none;transform:scale(1.8);opacity:.55}}
 #arcPath{stroke-dasharray:1;stroke-dashoffset:1}
 
 /* drifting letters */
@@ -840,10 +846,11 @@ const PEOPLE = [
 // Each kid has their own link: nick.html, sasha.html, lyra.html (or ?kid=Name).
 const KIDS = [
   { name: 'Nick',  langs: ['en', 'de'], trip: true },   // trip: show the Germany → Sydney greeting
-  { name: 'Sasha', langs: ['en'], msg: 'kidSydney', limit: '$50' },   // msg: opening message (default kidNorthPole); limit: price cap per wish
-  { name: 'Lyra',  langs: ['en'], msg: 'kidSydney', limit: '$50' },
+  { name: 'Sasha', langs: ['en'], msg: 'kidSydney', limit: '$50', max: 2 },   // msg: opening message; limit: price cap per wish; max: number of wishes
+  { name: 'Lyra',  langs: ['en'], msg: 'kidSydney', limit: '$50', max: 2 },
 ];
 const KID_LIST_MAX = 5;
+const kidMax = k => Math.min(KID_LIST_MAX, (k && k.max) || KID_LIST_MAX);
 const KID = (() => { const q = new URLSearchParams(location.search).get('kid'); return KIDS.find(k => k.name.toLowerCase() === String(q || '').toLowerCase()) || null; })();
 
 /* The draw. Written by draw.mjs — obfuscated on purpose. Do not edit by hand. */
@@ -932,6 +939,8 @@ const TEXT = {
                  fr:'Noël à Sydney, c’est le meilleur — du soleil, la plage, une baignade avant le déjeuner et une glace après'+NB+'! Les lutins du pôle Nord se préparent et aimeraient savoir ce dont tu rêves.' },
   kidLimit:    { en:'🏷️ Each wish under {amt}', de:'🏷️ Jeder Wunsch unter {amt}', fa:'🏷️ هر آرزو زیر {amt}', fr:'🏷️ Chaque souhait sous {amt}' },
   kidLimitTag: { en:'under {amt} each', de:'je unter {amt}', fa:'هر کدام زیر {amt}', fr:'moins de {amt} chacun' },
+  kidLedeTwo:  { en:'Write down the two things you’d love most for Christmas.', de:'Schreib die zwei Dinge auf, die du dir zu Weihnachten am meisten wünschst.',
+                 fa:'دو چیزی را که بیشتر از همه برای کریسمس دوست داری بنویس.', fr:'Écris les deux choses qui te feraient le plus plaisir pour Noël.' },
   kidShake:    { en:'Shake the snow globe to open your wish list', de:'Schüttle die Schneekugel, um deine Wunschliste zu öffnen',
                  fa:'گوی برفی را تکان بده تا فهرست آرزوهایت باز شود', fr:'Secoue la boule à neige pour ouvrir ta liste de souhaits' },
   kidLede:     { en:'Write down the things you’d love for Christmas — as many as you like, up to five.',
@@ -1377,6 +1386,7 @@ function go(next, { back = false } = {}){
   applyLang(); renderFeast();
   svg.classList.toggle('is-frosted', next === 'waiting');
   svg.classList.remove('show-labels', 'swirling');
+  if (next === 'kidhello') svg.classList.remove('syd-hi');
   $('#snow').classList.remove('swirl');
   $('#ferns').style.opacity = '';
   const arc = $('#arcPath'); arc.getAnimations().forEach(a => a.cancel()); arc.style.strokeDashoffset = '';
@@ -1580,14 +1590,15 @@ $('#letter').addEventListener('submit', async e => {
 /* ---------- Nick's wish list (kids: no draw) ---------- */
 const kidWishes = KID_FIELDS.slice(0, KID_LIST_MAX);
 function showKidSlots(n){
-  kidWishes.forEach((f, i) => { f.closest('.field').hidden = i >= n; });
-  $('#addWish').hidden = n >= KID_LIST_MAX;
+  n = Math.min(n, kidMax(KID));
+  kidWishes.forEach((f, i) => { f.closest('.field').hidden = i >= n; if (i >= n) f.value = ''; });
+  $('#addWish').hidden = n >= kidMax(KID);
 }
 function prefillKid(){
   const k = (KID && kids[KID.name]) || { list: [] };
   kidWishes.forEach((f, i) => { f.value = k.list[i] || ''; });
   $('#kmeal').value = k.meal || ''; $('#kmovie').value = k.movie || ''; $('#kgames').value = k.games || '';
-  showKidSlots(Math.max(2, k.list.length));
+  showKidSlots(Math.max(Math.min(2, kidMax(KID)), k.list.length));
   const lim = $('#kidLimit'); lim.hidden = !(KID && KID.limit);
   if (KID && KID.limit){ lim.lang = homeLang(); lim.dir = dirOf(homeLang()); lim.textContent = t('kidLimit', homeLang(), { amt: KID.limit }); $('#kw1').setAttribute('aria-describedby', 'kidLimit kwerr'); }
   KID_FIELDS.forEach(i => { i.removeAttribute('dir'); refreshField(i); });
@@ -1595,14 +1606,14 @@ function prefillKid(){
 }
 $('#addWish').addEventListener('click', () => {
   const shown = kidWishes.filter(f => !f.closest('.field').hidden).length;
-  showKidSlots(Math.min(KID_LIST_MAX, shown + 1));
+  showKidSlots(Math.min(kidMax(KID), shown + 1));
   const f = kidWishes[shown]; if (f){ refreshField(f); f.focus(); }
 });
 let sendingKid = false;
 $('#kidLetter').addEventListener('submit', async e => {
   e.preventDefault();
   if (sendingKid || !KID) return;
-  const list = kidWishes.map(f => clean(f.value)).filter(Boolean);
+  const list = kidWishes.slice(0, kidMax(KID)).map(f => clean(f.value)).filter(Boolean);
   const f1 = $('#kw1').closest('.field');
   if (!list.length){ f1.classList.add('invalid'); $('#kw1').setAttribute('aria-invalid', 'true'); $('#kw1').focus(); return; }
   f1.classList.remove('invalid'); $('#kw1').removeAttribute('aria-invalid');
@@ -1684,7 +1695,7 @@ function renderFeast(){
       const who = document.createElement('div'); who.className = 'who'; who.lang = 'en'; who.dir = 'ltr'; who.textContent = name; li.appendChild(who);
       const kid = KIDS.find(x => x.name === name);
       if (kid && kid.limit){ const tag = document.createElement('span'); tag.className = 'limit'; tag.lang = L; tag.dir = dirOf(L); tag.textContent = t('kidLimitTag', L, { amt: kid.limit }); who.appendChild(tag); }
-      [...k.list.map(w => ['🎁', 'wishSr', w, 'wish']), ['🍽️', 'meal', k.meal], ['🎬', 'movie', k.movie], ['🎲', 'games', k.games]].filter(([, , v]) => v).forEach(([ic, key, v, cls]) => {
+      [...k.list.slice(0, kidMax(KIDS.find(x => x.name === name))).map(w => ['🎁', 'wishSr', w, 'wish']), ['🍽️', 'meal', k.meal], ['🎬', 'movie', k.movie], ['🎲', 'games', k.games]].filter(([, , v]) => v).forEach(([ic, key, v, cls]) => {
         const row = document.createElement('div'); row.className = 'pick' + (cls ? ' ' + cls : ''); row.dir = textDir(v);
         const i = document.createElement('span'); i.className = 'ic'; i.textContent = ic; i.setAttribute('aria-hidden', 'true');
         const sr = document.createElement('span'); sr.className = 'sr'; sr.lang = L; sr.textContent = t(key, L) + ': ';
@@ -1740,6 +1751,22 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) refr
 addEventListener('storage', e => { if (DEMO && e.key === K_DEMO) refresh(); });
 
 /* ---------- shake → arc → reveal ---------- */
+// Sydney kids (no trip): roll the Earth to Sydney and light it up — no flight arc
+function playSydney(){
+  return new Promise(resolve => {
+    globeWrap.classList.remove('shaking'); void globeWrap.offsetWidth; if (!RM) globeWrap.classList.add('shaking');
+    const snow = $('#snow');
+    if (!RM){ snow.classList.add('swirl'); svg.classList.add('swirling'); }
+    spinning = false;
+    const lon0 = earthLon, lat0 = earthLat, lon1 = 151 + 360*Math.ceil((lon0-151)/360 + .5), lat1 = -14;
+    const t0 = performance.now(), dur = RM ? 1 : 1800;
+    (function roll(t){ const k=Math.min(1,Math.max(0,(t-t0)/dur)), e=1-Math.pow(1-k,3);
+      earthLon = lon0 + (lon1-lon0)*e; earthLat = lat0 + (lat1-lat0)*e; renderEarth();
+      if (k<1) requestAnimationFrame(roll);
+      else { earthLon = 151; earthLat = lat1; renderEarth(); svg.classList.add('syd-hi'); setTimeout(resolve, RM ? 400 : 1600); } })(t0);
+    setTimeout(()=>{ snow.classList.remove('swirl'); svg.classList.remove('swirling'); }, RM?0:2400);
+  });
+}
 function playShake(){
   return new Promise(resolve => {
     globeWrap.classList.remove('shaking'); void globeWrap.offsetWidth; if (!RM) globeWrap.classList.add('shaking');
@@ -1764,7 +1791,7 @@ async function doShake(){
   if (!canShake() || shaking) return;
   if (scene === 'kidhello'){                        // Nick: the shake opens his wish list (or his sent letter)
     shaking = true; globeWrap.classList.remove('dragging'); globeWrap.style.transform = '';
-    await playShake();
+    await (KID.trip ? playShake() : playSydney());
     shaking = false;
     enter(kids[KID.name] ? 'kiddone' : 'kid');
     return;
@@ -1913,7 +1940,8 @@ document.addEventListener('click', e => {
   if (!RM){ globeWrap.classList.add('enter'); setTimeout(() => globeWrap.classList.remove('enter'), 1000); }
   if (KID){
     document.title = 'Christmas 2026 · ' + KID.name;
-    if (!KID.trip){ $('.p-kidhello .kid-route').hidden = true; $('.p-kidhello .kid-trip').dataset.drift = KID.msg || 'kidNorthPole'; }
+    if (KID.max === 2) $('.p-kid .lede').dataset.drift = 'kidLedeTwo';
+    if (!KID.trip){ svg.classList.add('local-syd'); $('.p-kidhello .kid-route').hidden = true; $('.p-kidhello .kid-trip').dataset.drift = KID.msg || 'kidNorthPole'; }
     const kidRoute = async () => { go('loading'); if (await loadLetters()) enter('kidhello'); else toastRetry = kidRoute; };
     kidRoute(); return;
   }
